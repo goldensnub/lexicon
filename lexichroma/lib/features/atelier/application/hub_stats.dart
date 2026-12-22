@@ -4,6 +4,8 @@ import '../../../app/providers.dart';
 import '../../../core/day_key.dart';
 import '../../collection/application/collection_controller.dart';
 import '../../collection/data/collection_repository.dart';
+import '../../practice/application/practice_providers.dart';
+import '../../practice/data/practice_repository.dart';
 import '../../settings/application/settings.dart';
 import '../../words/domain/word_entry.dart';
 
@@ -11,8 +13,9 @@ import '../../words/domain/word_entry.dart';
 final activityRevisionProvider = Provider<Object>((ref) => Object());
 
 /// One day of the current week (Monday → Sunday). A day is *painted* when the
-/// user saved a word or marked one known that day, in any language: the
-/// language tracks share one week (and, later, one weekly painting).
+/// user finished a daily sitting (all three exercises on one word) that day,
+/// in any language: the language tracks share one week and one painting.
+/// Saving a word or marking it known doesn't paint.
 class DayMark {
   const DayMark({required this.day, required this.painted, required this.isToday, required this.isFuture, this.pos, this.word, this.lang});
   final DayKey day;
@@ -20,7 +23,7 @@ class DayMark {
   final bool isToday;
   final bool isFuture;
 
-  /// Part of speech of the day's first painted word: its pigment colours the bar.
+  /// Part of speech of the day's first practised word: its pigment colours the bar.
   final String? pos;
   final String? word;
   final WordLang? lang;
@@ -82,15 +85,15 @@ final hubStatsProvider = FutureProvider<HubStats>((ref) async {
   ref.watch(activityRevisionProvider);
   final today = ref.watch(todayProvider);
   final settings = await ref.watch(settingsProvider.future);
-  final repo = ref.watch(collectionRepositoryProvider);
+  final practice = ref.watch(practiceRepositoryProvider);
   final langs = WordLang.values.where(settings.languages.contains).toList();
   final pools = {for (final l in langs) l: await ref.watch(poolsProvider(l).future)};
   final collections = {for (final l in langs) l: await ref.watch(collectionProvider(l).future)};
 
   // Weekly bar.
   final start = weekStartOf(today);
-  final firstByDay = <DayKey, Activity>{};
-  for (final a in await repo.activitySince(start)) {
+  final firstByDay = <DayKey, Sitting>{};
+  for (final a in await practice.since(start)) {
     if (settings.languages.contains(a.lang)) firstByDay.putIfAbsent(a.day, () => a);
   }
   final week = [
@@ -110,8 +113,8 @@ final hubStatsProvider = FutureProvider<HubStats>((ref) async {
       }(),
   ];
 
-  // Streaks over all active days.
-  final days = await repo.activeDays();
+  // Streaks over all practised days.
+  final days = {for (final s in await practice.since(DayKey(DateTime(2000)))) s.day}.toList()..sort();
   var best = 0, run = 0;
   DayKey? prev;
   for (final d in days) {

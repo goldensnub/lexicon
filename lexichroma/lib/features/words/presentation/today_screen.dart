@@ -8,6 +8,8 @@ import '../../../app/providers.dart';
 import '../../../app/theme.dart';
 import '../../collection/application/collection_controller.dart';
 import '../../collection/data/collection_repository.dart';
+import '../../practice/application/practice_providers.dart';
+import '../../practice/presentation/practice_bar.dart';
 import '../application/today_controller.dart';
 import '../domain/word_entry.dart';
 import 'lang_toggle.dart';
@@ -28,13 +30,16 @@ class TodayScreen extends ConsumerWidget {
     final featured = today.value == null ? null : _featured(today.requireValue);
     final featuredStatus =
         featured == null ? null : ref.watch(collectionProvider(lang)).value?[featured.$1.word]?.status;
+    final sittings = ref.watch(todaySittingsProvider).value;
 
     return Scaffold(
       extendBody: true,
       bottomNavigationBar: featured == null
           ? null
-          : PinnedWordActions(
+          : PinnedPracticeBar(
+              practised: practisedToday(sittings, featured.$1),
               status: featuredStatus,
+              onPractise: () => context.push('/sitting/${lang.name}/${Uri.encodeComponent(featured.$1.word)}'),
               onSave: () => ref.read(collectionProvider(lang).notifier).toggleSaved(featured.$1, featured.$2),
               onKnow: () => _know(context, ref, lang, featured.$1, featured.$2),
             ),
@@ -75,7 +80,7 @@ class TodayScreen extends ConsumerWidget {
             ),
             SliverPadding(
               // extendBody: the pinned bar overlaps the scroll view, so pad past it.
-              padding: EdgeInsets.fromLTRB(24, 8, 24, PinnedWordActions.clearance(context)),
+              padding: EdgeInsets.fromLTRB(24, 8, 24, PinnedPracticeBar.clearance(context)),
               sliver: SliverToBoxAdapter(
                 child: today.when(
                   data: (s) => _TodayBody(lang: lang, state: s),
@@ -93,7 +98,8 @@ class TodayScreen extends ConsumerWidget {
     );
   }
 
-  /// The word the pinned bar acts on: the newest bonus, else the daily word.
+  /// The word the pinned bar acts on (and the sitting practises): the newest
+  /// bonus, else the daily word.
   static (WordEntry, WordOrigin) _featured(TodayState s) =>
       s.bonuses.isEmpty ? (s.daily, WordOrigin.daily) : (s.bonuses.last, WordOrigin.bonus);
 

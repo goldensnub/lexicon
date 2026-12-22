@@ -1,0 +1,12 @@
+name: lexichroma_ai
+description: Lexichroma's AI exercises (Groq) as an Appwrite function, plus a prompt test harness.
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  http: ^1.2.0
+
+dev_dependencies:
+  test: ^1.25.0

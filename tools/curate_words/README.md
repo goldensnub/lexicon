@@ -77,6 +77,7 @@ Good picks: *declivity, theogony, sylloge, acephalous, chiliasm, spikenard, dieg
 ## Known limitations
 
 - **Some jargon still slips through** when Wiktionary has no topic category: stéradian, calcanéum, cryosuccion, rhonchus, ichnofossil, heraldry terms.
+- **Garbled etymologies (English, 65 of 730 daily words; French unaffected).** Example, *rewild*: "Latin re-der. Old French re-bor. From re- + wild." Cause: kaikki's English `etymology_text` starts with a rendered "Etymology tree" whose lines end in relation codes (`der.` derived, `bor.` borrowed, `lbor.` learned borrowing, `inh.` inherited, `uder.`, `slbor.`, `cog.`). `clean_etymology()` keeps tree lines that end with a full stop (`len(l) > 40 or l.endswith(".")`), so these codes pass. They also appear glued to words ("fossilislbor."). The word page shows them, and they confuse the AI exercises (the server now drops etymologies that look like this; see `server/ai/lib/src/tasks.dart`).
 - **Gloss quality varies.** A few English glosses are lowercase fragments, and French glosses sometimes contain inline codes (e.g. a hex colour).
 - **Bonus tier sizes are uneven** (English deep cuts: ~530).
 - **"Interesting" is approximated** by documentation richness; there is no real taste signal yet.
@@ -84,9 +85,10 @@ Good picks: *declivity, theogony, sylloge, acephalous, chiliasm, spikenard, dieg
 
 ## Next improvements
 
-1. **Taste pass:** rate the top ~5k per language with a model (local or API, one-off batch) for interest, usefulness and appropriateness. Keep the dictionary as the source of definitions.
-2. **Human swipe review** of the calendar in an admin screen.
-3. **Better jargon detection:** use the sense's `links`/`wikidata`, and penalise glosses that are mostly scientific vocabulary.
-4. **Gloss cleanup:** capitalise, strip codes and parenthetical labels.
-5. **Pin the calendar:** store generated calendars with dates, and append rather than regenerate.
-6. **Ship smaller assets:** strip unused fields and gzip; currently ~4.9 MB per language as JSON.
+1. **Fix etymologies:** in `clean_etymology()`, drop every tree line (keep only the prose after the tree, e.g. "From re- + wild."), then reject any result still matching `\b(der|bor|lbor|slbor|uder|inh|cog)\.` or a letter glued to one of these codes. Regenerate, and diff the 65 affected words by eye. Careful: etymology feeds selection (`score()` adds points for having one and for a learned origin, and `DERIVED_ETYM` rejects derived words), so the fix can change which words are picked. Pin the dates already served (improvement 6) before regenerating.
+2. **Taste pass:** rate the top ~5k per language with a model (local or API, one-off batch) for interest, usefulness and appropriateness. Keep the dictionary as the source of definitions.
+3. **Human swipe review** of the calendar in an admin screen.
+4. **Better jargon detection:** use the sense's `links`/`wikidata`, and penalise glosses that are mostly scientific vocabulary.
+5. **Gloss cleanup:** capitalise, strip codes and parenthetical labels.
+6. **Pin the calendar:** store generated calendars with dates, and append rather than regenerate.
+7. **Ship smaller assets:** strip unused fields and gzip; currently ~4.9 MB per language as JSON.

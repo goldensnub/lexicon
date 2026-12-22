@@ -9,6 +9,8 @@ import '../core/day_key.dart';
 import '../features/painting/presentation/gallery_screen.dart';
 import '../features/painting/presentation/painting_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
+import '../features/practice/presentation/quiz_screen.dart';
+import '../features/practice/presentation/sitting_screen.dart';
 import '../features/settings/application/settings.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/words/domain/word_entry.dart';
@@ -25,6 +27,8 @@ import 'theme.dart';
 ///   /today                 today's words, pushed from the Atelier
 ///   /settings              pushed from the Atelier or Today
 ///   /word/:lang/:word      a word from the collection or a synonym
+///   /sitting/:lang/:word   the daily sitting on a word (paints the day)
+///   /quiz?week=YYYY-MM-DD  a week's quiz (signs its painting)
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier(0);
   ref.listen(settingsProvider, (_, _) => refresh.value++);
@@ -56,6 +60,17 @@ final routerProvider = Provider<GoRouter>((ref) {
           final week = state.uri.queryParameters['week'];
           return PaintingScreen(week: week == null ? null : DayKey.parse(week));
         },
+      ),
+      GoRoute(
+        path: '/sitting/:lang/:word',
+        builder: (context, state) => SittingScreen(
+          lang: WordLang.parse(state.pathParameters['lang']!),
+          word: state.pathParameters['word']!,
+        ),
+      ),
+      GoRoute(
+        path: '/quiz',
+        builder: (context, state) => QuizScreen(week: DayKey.parse(state.uri.queryParameters['week']!)),
       ),
       GoRoute(
         path: '/word/:lang/:word',

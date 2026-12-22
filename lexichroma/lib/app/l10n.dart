@@ -89,8 +89,8 @@ class L10n {
       : const ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   String streakLine(int current, int best) =>
       fr ? 'Série $current · record $best' : 'Streak $current · best $best';
-  String get paintTodayPrompt => _('Save or know today’s word to paint today.',
-      'Ajoute ou reconnais le mot du jour pour peindre aujourd’hui.');
+  String get paintTodayPrompt => _('Practise today’s word to paint today.',
+      'Pratique le mot du jour pour peindre aujourd’hui.');
   String get todayPainted => _('Today is painted.', 'Aujourd’hui est peint.');
   String dayStatus(bool painted, bool isToday, bool isFuture) => switch ((painted, isToday, isFuture)) {
         (true, _, _) => _('painted', 'peint'),
@@ -134,10 +134,75 @@ class L10n {
   String galleryStats(int begun, int complete) => fr
       ? '$begun peinture${begun > 1 ? 's' : ''} commencée${begun > 1 ? 's' : ''} · $complete achevée${complete > 1 ? 's' : ''}'
       : '$begun painting${begun == 1 ? '' : 's'} begun · $complete complete';
-  String get nextLayerToday => _('Today’s layer is waiting: save or know a word.',
-      'La couche du jour t’attend : ajoute ou reconnais un mot.');
+  String get nextLayerToday => _('Today’s layer is waiting: practise a word.',
+      'La couche du jour t’attend : pratique un mot.');
   String get nextLayerTomorrow => _('Today’s layer is down. Next one tomorrow.',
       'La couche du jour est posée. La suivante demain.');
+  // Daily sitting
+  String get practiseWord => _('Practise · paint today', 'Pratiquer · peindre aujourd’hui');
+  String get practisedToday => _('Practised · today is painted', 'Pratiqué · aujourd’hui est peint');
+  String get sittingTitle => _('Today’s sitting', 'La séance du jour');
+  String stepOf(int i, int n) => fr ? 'Étape $i sur $n' : 'Step $i of $n';
+  String misuseQuestion(String w) => fr ? 'Quelle phrase emploie mal « $w » ?' : 'Which sentence misuses “$w”?';
+  String oddQuestion(String w) => fr ? 'Lequel ne va pas avec « $w » ?' : 'Which one doesn’t belong with “$w”?';
+  String get misuseWrongPick => _('That one uses it correctly. Look again.', 'Celle-ci l’emploie bien. Cherche encore.');
+  String get oddWrongPick => _('That one belongs. Try another.', 'Celui-ci va bien. Essaie un autre.');
+  String get misusedLabel => _('Misused', 'Mal employé');
+  String get impostorLabel => _('The impostor', 'L’intrus');
+  String get continueLabel => _('Continue', 'Continuer');
+  String sentencePrompt(String w) => fr ? 'Écris une phrase avec « $w »' : 'Write a sentence with “$w”';
+  String get themeLabel => _('Theme', 'Thème');
+  String get sentenceHint => _('Your sentence…', 'Ta phrase…');
+  String get check => _('Check', 'Vérifier');
+  String get tryAgainSentence => _('Edit your sentence and check again.', 'Retouche ta phrase et vérifie à nouveau.');
+  String checkName(String key) => switch (key) {
+        'word' => _('Uses the word', 'Contient le mot'),
+        'meaning' => _('Right meaning', 'Bon sens'),
+        'grammar' => _('Grammar', 'Grammaire'),
+        'theme' => _('On theme', 'Dans le thème'),
+        'painting' => _('Fits the painting', 'Va avec la peinture'),
+        _ => key,
+      };
+  String get oneWayToSay => _('One way to use it', 'Une façon de l’employer');
+  String get sittingDone => _('Today is painted', 'Aujourd’hui est peint');
+  String get sittingDoneBody => _('Your layer is waiting on the easel.', 'Ta couche t’attend sur le chevalet.');
+  String get seeItBrushIn => _('See it brush in', 'La voir se peindre');
+  String get offlinePractice => _('Offline practice: answers are checked with simple rules until the AI server is live.',
+      'Pratique hors ligne : les réponses sont vérifiées par des règles simples jusqu’à la mise en ligne du serveur IA.');
+  String get exercisesError => _('The exercises couldn’t be prepared.', 'Les exercices n’ont pas pu être préparés.');
+  String get aiBusy => _('The AI is busy right now. Try again in a minute.', 'L’IA est occupée. Réessaie dans une minute.');
+  String get noMisuse => _('No misuse exercise for this word today.', 'Pas d’exercice d’emploi pour ce mot aujourd’hui.');
+
+  // Weekly quiz ("the signature")
+  String get quizTitle => _('The signature', 'La signature');
+  String get quizIntro => _(
+      'A few rounds on this week’s words, then a caption for the painting. Pass to find out who painted it.',
+      'Quelques manches sur les mots de la semaine, puis une légende pour la peinture. Réussis pour découvrir qui l’a peinte.');
+  String get begin => _('Begin', 'Commencer');
+  String quizRound(String kind) => switch (kind) {
+        'quote' => _('The quotation', 'La citation'),
+        'match' => _('The pairs', 'Les paires'),
+        'yours' => _('Your sentences', 'Tes phrases'),
+        _ => _('The caption', 'La légende'),
+      };
+  String roundOf(int i, int n) => fr ? 'Manche $i sur $n' : 'Round $i of $n';
+  String get fillPrompt => _('Which word is missing?', 'Quel mot manque ?');
+  String get matchPrompt => _('Pair each word with its definition.', 'Associe chaque mot à sa définition.');
+  String get captionPrompt => _('Describe the painting in one line, using a word from this week.',
+      'Décris la peinture en une ligne, avec un mot de la semaine.');
+  String get captionHint => _('Your caption…', 'Ta légende…');
+  String get roundFailed => _('Two mistakes: let’s go through this round again.', 'Deux erreurs : on reprend cette manche.');
+  String get signed => _('Signed', 'Signée');
+  String get signThePainting => _('Sign the painting', 'Signer la peinture');
+  String get unsigned => _('Unsigned', 'Non signée');
+  String get unsignedCurrent => _('Who painted it? Find out at the end of the week.', 'Qui l’a peinte ? Réponse en fin de semaine.');
+  String get unsignedOpen => _('The quiz is open: pass it to reveal the painter.', 'Le quiz est ouvert : réussis-le pour révéler le peintre.');
+  String get unsignedTooFew => _('Fewer than 3 words practised: this week stays unsigned.',
+      'Moins de 3 mots pratiqués : cette semaine reste non signée.');
+  String get unsignedMissed => _('Never signed.', 'Jamais signée.');
+  String get yourCaption => _('Your caption', 'Ta légende');
+  String get revealTitle => _('Signed. Here is who painted it.', 'Signée. Voici qui l’a peinte.');
+  String get done => _('Done', 'Terminé');
   String dayLayer(int i) => fr ? 'Couche ${i + 1}' : 'Layer ${i + 1}';
 
   // Notification (title / body use the word itself)

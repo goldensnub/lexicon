@@ -71,7 +71,8 @@ final platformSyncProvider = FutureProvider<void>((ref) async {
     debugPrint('Widget sync failed: $e');
   }
   try {
-    await rescheduleReminders(settings: settings, pools: pools, fr: fr);
+    await rescheduleReminders(
+        settings: settings, pools: pools, fr: fr, spreadMinutes: await reminderSpread(ref.read(localDbProvider)));
   } catch (e) {
     debugPrint('Reminder scheduling failed: $e');
   }

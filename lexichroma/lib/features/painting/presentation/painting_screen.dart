@@ -55,7 +55,12 @@ class _PaintingScreenState extends ConsumerState<PaintingScreen> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  PaintingCaption(painting: painting, painted: painted.length, large: true),
+                  PaintingCaption(week: entry, painted: painted.length, large: true),
+                  if (entry.signature case final sig?) ...[
+                    const SizedBox(height: 10),
+                    Text('“${sig.caption}”', style: LexiText.quote(p.inkSoft, size: 18)),
+                  ],
+                  if (entry.quizOpen) ...[const SizedBox(height: 16), SignButton(week: entry)],
                   const SizedBox(height: 20),
                   WeeklyBar(week: entry.days),
                   const SizedBox(height: 16),
@@ -74,14 +79,16 @@ class _PaintingScreenState extends ConsumerState<PaintingScreen> {
                       ),
                     ),
                   ],
-                  const SizedBox(height: 28),
-                  Divider(color: p.border, height: 1),
-                  const SizedBox(height: 16),
-                  if (painting.medium.isNotEmpty) ...[
-                    Text(painting.medium, style: LexiText.ui(p.inkSoft, size: 13)),
-                    const SizedBox(height: 8),
+                  if (entry.signed) ...[
+                    const SizedBox(height: 28),
+                    Divider(color: p.border, height: 1),
+                    const SizedBox(height: 16),
+                    if (painting.medium.isNotEmpty) ...[
+                      Text(painting.medium, style: LexiText.ui(p.inkSoft, size: 13)),
+                      const SizedBox(height: 8),
+                    ],
+                    Text('${t.fromTheCollection} · ${painting.credit}', style: LexiText.ui(p.muted, size: 12)),
                   ],
-                  Text('${t.fromTheCollection} · ${painting.credit}', style: LexiText.ui(p.muted, size: 12)),
                 ],
               );
             }(),

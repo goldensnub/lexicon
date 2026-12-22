@@ -8,6 +8,8 @@ import 'package:lexichroma/features/collection/application/collection_controller
 import 'package:lexichroma/features/settings/application/settings.dart';
 import 'package:lexichroma/features/words/application/today_controller.dart';
 import 'package:lexichroma/features/collection/data/collection_repository.dart';
+import 'package:lexichroma/features/practice/application/practice_providers.dart';
+import 'package:lexichroma/features/practice/data/practice_repository.dart';
 import 'package:lexichroma/features/words/domain/word_entry.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
@@ -44,7 +46,18 @@ void main() {
     expect(before.paintedThisWeek, 0);
 
     final today = await container.read(todayWordsProvider(WordLang.en).future).timeout(const Duration(seconds: 15));
+    // Saving no longer paints…
     await container.read(collectionProvider(WordLang.en).notifier).toggleSaved(today.daily, WordOrigin.daily);
+    expect((await container.read(hubStatsProvider.future)).paintedThisWeek, 0);
+    // …a finished sitting does.
+    await container.read(practiceRepositoryProvider).completeSitting(Sitting(
+          day: container.read(todayProvider),
+          lang: WordLang.en,
+          word: today.daily.word,
+          theme: 'a late train',
+          sentence: 'A test sentence using ${today.daily.word}.',
+        ));
+    container.invalidate(activityRevisionProvider);
     final after = await container.read(hubStatsProvider.future).timeout(const Duration(seconds: 15));
     expect(after.paintedThisWeek, 1);
     expect(after.currentStreak, 1);

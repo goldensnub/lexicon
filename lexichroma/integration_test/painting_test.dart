@@ -6,7 +6,8 @@ import 'package:lexichroma/app/app.dart';
 import 'package:lexichroma/app/providers.dart';
 import 'package:lexichroma/core/local_db.dart';
 import 'package:lexichroma/features/atelier/application/hub_stats.dart';
-import 'package:lexichroma/features/collection/data/collection_repository.dart';
+import 'package:lexichroma/features/practice/application/practice_providers.dart';
+import 'package:lexichroma/features/practice/data/practice_repository.dart';
 import 'package:lexichroma/features/painting/application/painting_providers.dart';
 import 'package:lexichroma/features/painting/presentation/painting_canvas.dart';
 import 'package:lexichroma/features/painting/presentation/painting_screen.dart';
@@ -39,9 +40,10 @@ void main() {
     final today = container.read(todayProvider.notifier);
     today.shiftDays(DateTime.sunday - container.read(todayProvider).date.weekday);
     final start = weekStartOf(container.read(todayProvider));
-    final repo = container.read(collectionRepositoryProvider);
+    final repo = container.read(practiceRepositoryProvider);
     for (final i in [0, 1, 2, 3, 4, 6]) {
-      await repo.logActivity(WordLang.en, 'test', WordStatus.saved, start.addDays(i));
+      await repo.completeSitting(Sitting(
+          day: start.addDays(i), lang: WordLang.en, word: 'test$i', theme: 't', sentence: 'A sentence with test$i.'));
     }
     await db.setSetting('painting_revealed', '$start|0,1,2,3,4');
     container.invalidate(revealedDaysProvider);

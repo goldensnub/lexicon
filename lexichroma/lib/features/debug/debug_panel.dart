@@ -9,8 +9,10 @@ import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../atelier/application/hub_stats.dart';
 import '../collection/application/collection_controller.dart';
-import '../collection/data/collection_repository.dart';
 import '../painting/application/painting_providers.dart';
+import '../practice/application/practice_providers.dart';
+import '../practice/data/practice_repository.dart';
+import '../practice/domain/exercises.dart';
 import '../settings/application/settings.dart';
 import '../words/application/today_controller.dart';
 import '../words/domain/word_entry.dart';
@@ -120,10 +122,16 @@ class DebugPanel extends ConsumerWidget {
                 icon: const Icon(Icons.replay, size: 20),
                 label: const Text('Brush in again'),
               ),
+              OutlinedButton.icon(
+                onPressed: () => context.push('/quiz?week=${weekStartOf(day)}'),
+                icon: const Icon(Icons.draw_outlined, size: 20),
+                label: const Text('Open this week’s quiz'),
+              ),
             ],
           ),
           const SizedBox(height: 4),
-          Text('Saves each daily word of the week so far, then go back to the Atelier to watch. '
+          Text('Paint: completes a sitting on each daily word of the week so far (go back to the Atelier to watch). '
+              'The quiz opens on Sunday once that day is painted, or right away from here (needs 3 practised words). '
               'Shift the day by 7 to see the next painting.',
               style: LexiText.ui(p.muted, size: 12)),
           const SizedBox(height: 16),
@@ -137,7 +145,7 @@ class DebugPanel extends ConsumerWidget {
             label: const Text('Reset progress'),
           ),
           const SizedBox(height: 4),
-          Text('Clears collection, bonus words and activity. Settings stay.',
+          Text('Clears collection, bonus words, sittings, signatures and activity. Settings stay.',
               style: LexiText.ui(p.muted, size: 12)),
         ],
       ),
@@ -154,19 +162,34 @@ class DebugPanel extends ConsumerWidget {
     context.push('/word/${lang.name}/${Uri.encodeComponent(entry.word)}');
   }
 
-  /// Logs a save for every unpainted day from Monday to the simulated today,
-  /// using that day's daily word in the first followed language.
+  /// Records a finished sitting for every unpainted day from Monday to the
+  /// simulated today, on that day's daily word in the first followed
+  /// language. The "sentence" is a dictionary example, so the quiz's
+  /// "your sentences" round has material.
   Future<void> _paintWeek(BuildContext context, WidgetRef ref, Set<WordLang> langs) async {
     final day = ref.read(todayProvider);
     final lang = WordLang.values.firstWhere(langs.contains);
     final pools = await ref.read(poolsProvider(lang).future);
     final stats = await ref.read(hubStatsProvider.future);
-    final repo = ref.read(collectionRepositoryProvider);
+    final repo = ref.read(practiceRepositoryProvider);
     final start = weekStartOf(day);
     for (var i = 0; i <= day.daysSince(start); i++) {
       if (stats.week[i].painted) continue;
       final d = start.addDays(i);
-      await repo.logActivity(lang, pools.dailyFor(d).word, WordStatus.saved, d);
+      final entry = pools.dailyFor(d);
+      final example = entry.meanings
+          .expand((m) => m.senses)
+          .expand((s) => s.examples)
+          .map((e) => e.text)
+          .where((t) => mentionsWord(t, entry.word))
+          .firstOrNull;
+      await repo.completeSitting(Sitting(
+        day: d,
+        lang: lang,
+        word: entry.word,
+        theme: 'debug',
+        sentence: example ?? 'A debug sentence that uses ${entry.word} in passing.',
+      ));
     }
     ref.invalidate(activityRevisionProvider);
     if (context.mounted) {
@@ -200,6 +223,8 @@ class DebugPanel extends ConsumerWidget {
       await txn.delete('collection');
       await txn.delete('bonus_assignments');
       await txn.delete('activity');
+      await txn.delete('sittings');
+      await txn.delete('signatures');
       await txn.delete('settings', where: 'key = ?', whereArgs: ['painting_revealed']);
     });
     ref.invalidate(revealedDaysProvider);

@@ -75,7 +75,8 @@ class _Easel extends StatelessWidget {
     final today = week.days.firstWhere((d) => d.isToday, orElse: () => week.days.last);
     return Semantics(
       button: true,
-      label: '${t.onTheEasel}: ${week.painting.artist}, ${week.painting.title}. ${t.layersPainted(week.painted.length)}',
+      label: '${t.onTheEasel}: ${week.signed ? '${week.painting.artist}, ${week.painting.title}' : t.unsigned}. '
+          '${t.layersPainted(week.painted.length)}',
       excludeSemantics: true,
       child: GestureDetector(
         onTap: () => context.push('/painting'),
@@ -84,13 +85,14 @@ class _Easel extends StatelessWidget {
           children: [
             PaintingSheet(child: PaintingCanvas(painting: week.painting, painted: week.painted)),
             const SizedBox(height: 12),
-            PaintingCaption(painting: week.painting, painted: week.painted.length),
+            PaintingCaption(week: week, painted: week.painted.length),
             const SizedBox(height: 14),
             WeeklyBar(week: week.days),
             const SizedBox(height: 10),
             if (!week.complete)
               Text(today.painted ? t.nextLayerTomorrow : t.nextLayerToday,
                   style: LexiText.quote(today.painted ? p.inkSoft : p.sepia, size: 17)),
+            if (week.quizOpen) ...[const SizedBox(height: 12), SignButton(week: week)],
           ],
         ),
       ),
@@ -147,7 +149,7 @@ class _Framed extends ConsumerWidget {
     final range = weekRange(context, week.weekStart);
     return Semantics(
       button: true,
-      label: '$range: ${week.painting.artist}, ${week.painting.title}. '
+      label: '$range: ${week.signed ? '${week.painting.artist}, ${week.painting.title}' : t.unsigned}. '
           '${week.complete ? t.paintingComplete : t.layersPainted(week.painted.length)}',
       excludeSemantics: true,
       child: GestureDetector(
@@ -164,8 +166,10 @@ class _Framed extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text(week.painting.title,
-                style: LexiText.quote(p.ink, size: 16), maxLines: 2, overflow: TextOverflow.ellipsis),
+            Text(week.signed ? week.painting.title : t.unsigned,
+                style: LexiText.quote(week.signed ? p.ink : p.muted, size: 16), maxLines: 2, overflow: TextOverflow.ellipsis),
+            if (week.quizOpen)
+              Text(t.signThePainting, style: LexiText.ui(p.gold, size: 12, weight: FontWeight.w600)),
             const SizedBox(height: 2),
             Row(
               children: [

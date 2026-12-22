@@ -1,4 +1,5 @@
 import 'dart:io' show Platform;
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -7,6 +8,7 @@ import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/day_key.dart';
+import '../../core/local_db.dart';
 import '../settings/application/settings.dart';
 import '../words/data/word_pools.dart';
 import '../words/domain/word_entry.dart';
@@ -61,11 +63,14 @@ class Reminders {
 
 /// Cancels pending reminders, then (if enabled) schedules the next 14 days.
 /// [fr] picks the interface language for the title (word content stays in
-/// its own language).
+/// its own language). [spreadMinutes] delays this install's reminder a little
+/// past the chosen time, so not every user opens the app (and calls the
+/// shared AI quota) in the same minute.
 Future<void> rescheduleReminders({
   required AppSettings settings,
   required Map<WordLang, WordPools> pools,
   required bool fr,
+  int spreadMinutes = 0,
 }) async {
   await Reminders.init();
   final plugin = Reminders._plugin;
@@ -80,7 +85,7 @@ Future<void> rescheduleReminders({
   for (var i = 0; i < Reminders._daysAhead; i++) {
     final day = today.addDays(i);
     final at = tz.TZDateTime(tz.local, day.date.year, day.date.month, day.date.day,
-        settings.reminderTime.hour, settings.reminderTime.minute);
+        settings.reminderTime.hour, settings.reminderTime.minute + spreadMinutes);
     if (!at.isAfter(now)) continue;
 
     final words = [for (final l in langs) (l, pools[l]!.dailyFor(day))];
@@ -101,6 +106,16 @@ Future<void> rescheduleReminders({
       body: body,
     );
   }
+}
+
+/// This install's fixed reminder delay, 0–14 minutes, drawn once.
+Future<int> reminderSpread(LocalDb db) async {
+  const key = 'reminder_spread';
+  final stored = int.tryParse(await db.getSetting(key) ?? '');
+  if (stored != null) return stored;
+  final spread = math.Random().nextInt(15);
+  await db.setSetting(key, '$spread');
+  return spread;
 }
 
 String _short(String s, int max) => s.length <= max ? s : '${s.substring(0, max - 1).trimRight()}…';

@@ -1,0 +1,4 @@
+.dart_tool/
+.groq_key
+data/*.json
+reports/
