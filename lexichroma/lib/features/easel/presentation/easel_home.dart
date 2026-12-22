@@ -20,6 +20,8 @@ import '../../words/presentation/lang_toggle.dart';
 import '../application/sky.dart';
 import 'easel_paint.dart';
 import 'easel_tab_bar.dart';
+import 'pip.dart';
+import 'scene_life.dart';
 import 'week_tray.dart';
 
 /// The design's coordinate space: a 390 × 844 screen.
@@ -44,7 +46,10 @@ const canvasSize = Size(320, 223);
 /// canvas, tray) hangs from the top; the paper section and the tab bar sit
 /// on the bottom, so on a shorter screen the paper covers the easel's legs.
 class EaselHome extends ConsumerWidget {
-  const EaselHome({super.key, this.overlay, this.reveal = const EaselReveal.shown()});
+  const EaselHome({super.key, this.overlay, this.reveal = const EaselReveal.shown(), this.pip = const PipLayer()});
+
+  /// Pip on the canvas (hidden while the daily arrival flies him in).
+  final Widget? pip;
 
   /// Stacked over the whole stage in design units (Pip, the arrival).
   final Widget Function(BuildContext context, double stageHeight)? overlay;
@@ -71,7 +76,7 @@ class EaselHome extends ConsumerWidget {
               context: context,
               removeTop: true,
               removeBottom: true,
-              child: _Stage(height: h, extraTop: extraTop, overlay: overlay, reveal: reveal),
+              child: _Stage(height: h, extraTop: extraTop, overlay: overlay, reveal: reveal, pip: pip),
             ),
           ),
         );
@@ -114,7 +119,8 @@ class EaselReveal {
 }
 
 class _Stage extends ConsumerWidget {
-  const _Stage({required this.height, required this.extraTop, required this.overlay, required this.reveal});
+  const _Stage({required this.height, required this.extraTop, required this.overlay, required this.reveal, required this.pip});
+  final Widget? pip;
   final double height;
   final double extraTop;
   final Widget Function(BuildContext context, double stageHeight)? overlay;
@@ -129,6 +135,7 @@ class _Stage extends ConsumerWidget {
       clipBehavior: Clip.hardEdge,
       children: [
         Positioned(left: 0, top: 0, width: designWidth, height: designHeight, child: _SkyImage(sky: sky, asset: (p) => p.backdrop)),
+        Positioned(left: 0, top: 0, width: designWidth, height: designHeight, child: SceneLife(sky: sky)),
         if (week != null)
           Positioned(
             left: 0,
@@ -141,6 +148,7 @@ class _Stage extends ConsumerWidget {
         Positioned(left: 278, top: 324, width: 24, height: 34, child: _SkyImage(sky: sky, asset: (p) => p.lantern)),
         if (week != null)
           Positioned.fromRect(rect: TrayGeometry.rect, child: WeekTray(week: week)),
+        if (pip != null) Positioned(left: 0, top: 0, width: designWidth, height: designHeight, child: pip!),
         Positioned(left: 24, top: 40 + extraTop, right: 70, child: _DateLine(dark: sky.main.dark)),
         Positioned(right: 14, top: 41 + extraTop, child: _SettingsButton(dark: sky.main.dark)),
         Positioned(left: 20, top: 92 + extraTop, child: const _SignTag()),
