@@ -76,6 +76,10 @@ flutter:
   assets:
     - assets/words/
     - assets/paintings/
+    - assets/easel/pip/
+    - assets/easel/letter/
+    - assets/easel/paper/
+    - assets/easel/scene/
 
   shaders:
     - shaders/watercolor_reveal.frag
