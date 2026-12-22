@@ -8,23 +8,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// design units, angles in degrees, times in seconds.
 class EaselMotion {
   EaselMotion._(Map<String, dynamic> j)
-      : idle = PipIdle._(j['pip_idle'] as Map<String, dynamic>),
-        flight = _rows(j['pip']['fly']['frames']),
-        wings = [
-          for (final s in j['pip']['wings']['segments'] as List)
-            (start: (s[0] as num).toDouble(), end: (s[1] as num).toDouble(), pose: s[2] as String),
-        ],
-        land = _rows(j['pip']['land']['frames']),
-        behindCanvasUntil = (j['pip']['behind_canvas_until'] as num).toDouble(),
-        perch = _offset(j['pip']['perch_topleft']),
-        letterFall = _rows(j['letter']['fall']['frames']),
-        letterRest = _offset(j['letter']['rest_center']),
-        letterRestScale = (j['letter']['rest_scale'] as num).toDouble(),
-        paper = _rows(j['paper']['after_tap']['frames']),
-        timeline = j['timeline_s'] as Map<String, dynamic>;
+    : idle = PipIdle._(j['pip_idle'] as Map<String, dynamic>),
+      flight = _rows(j['pip']['fly']['frames']),
+      wings = [
+        for (final s in j['pip']['wings']['segments'] as List)
+          (start: (s[0] as num).toDouble(), end: (s[1] as num).toDouble(), pose: s[2] as String),
+      ],
+      land = _rows(j['pip']['land']['frames']),
+      behindCanvasUntil = (j['pip']['behind_canvas_until'] as num).toDouble(),
+      perch = _offset(j['pip']['perch_topleft']),
+      letterFall = _rows(j['letter']['fall']['frames']),
+      letterRest = _offset(j['letter']['rest_center']),
+      letterRestScale = (j['letter']['rest_scale'] as num).toDouble(),
+      paper = _rows(j['paper']['after_tap']['frames']),
+      timeline = j['timeline_s'] as Map<String, dynamic>;
 
-  static Future<EaselMotion> load(AssetBundle bundle) async =>
-      EaselMotion._(jsonDecode(await bundle.loadString('assets/easel/motion/easel_motion.json')) as Map<String, dynamic>);
+  static Future<EaselMotion> load(AssetBundle bundle) async => EaselMotion._(
+    jsonDecode(await bundle.loadString('assets/easel/motion/easel_motion.json')) as Map<String, dynamic>,
+  );
 
   final PipIdle idle;
 
@@ -57,8 +58,8 @@ class EaselMotion {
   }
 
   static Frames _rows(dynamic rows) => Frames([
-        for (final r in rows as List) [for (final v in r as List) (v as num).toDouble()],
-      ]);
+    for (final r in rows as List) [for (final v in r as List) (v as num).toDouble()],
+  ]);
 
   static Offset _offset(dynamic l) => Offset(((l as List)[0] as num).toDouble(), (l[1] as num).toDouble());
 }
@@ -96,12 +97,12 @@ class Frames {
 /// Pip's 96 s idle loop: where he stands, and when each pose shows.
 class PipIdle {
   PipIdle._(Map<String, dynamic> j)
-      : loop = (j['loop_s'] as num).toDouble(),
-        position = EaselMotion._rows(j['position']),
-        wingsUp = _windows(j['wings_up']),
-        wingsDown = _windows(j['wings_down']),
-        blink = _windows(j['blink']),
-        headTilt = _windows(j['head_tilt']);
+    : loop = (j['loop_s'] as num).toDouble(),
+      position = EaselMotion._rows(j['position']),
+      wingsUp = _windows(j['wings_up']),
+      wingsDown = _windows(j['wings_down']),
+      blink = _windows(j['blink']),
+      headTilt = _windows(j['head_tilt']);
 
   final double loop;
 
@@ -110,8 +111,8 @@ class PipIdle {
   final List<(double, double)> wingsUp, wingsDown, blink, headTilt;
 
   static List<(double, double)> _windows(dynamic l) => [
-        for (final w in l as List) (((w as List)[0] as num).toDouble(), (w[1] as num).toDouble()),
-      ];
+    for (final w in l as List) (((w as List)[0] as num).toDouble(), (w[1] as num).toDouble()),
+  ];
 
   static bool _within(List<(double, double)> windows, double t) => windows.any((w) => t >= w.$1 && t < w.$2);
 

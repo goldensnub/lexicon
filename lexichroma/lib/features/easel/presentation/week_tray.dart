@@ -12,12 +12,22 @@ import 'easel_paint.dart';
 abstract final class TrayGeometry {
   static const rect = Rect.fromLTRB(95, 355, 325, 410);
   static const marks = [
-    Offset(113.3, 375), Offset(146.3, 374.7), Offset(180.8, 375), Offset(211.7, 372.5),
-    Offset(242, 372.5), Offset(273.7, 371.7), Offset(302.8, 371.3),
+    Offset(113.3, 375),
+    Offset(146.3, 374.7),
+    Offset(180.8, 375),
+    Offset(211.7, 372.5),
+    Offset(242, 372.5),
+    Offset(273.7, 371.7),
+    Offset(302.8, 371.3),
   ];
   static const letters = [
-    Offset(113, 397), Offset(146.7, 396.3), Offset(180, 395.3), Offset(212, 394),
-    Offset(242, 393.7), Offset(274, 392.5), Offset(303, 391.7),
+    Offset(113, 397),
+    Offset(146.7, 396.3),
+    Offset(180, 395.3),
+    Offset(212, 394),
+    Offset(242, 393.7),
+    Offset(274, 392.5),
+    Offset(303, 391.7),
   ];
 }
 
@@ -40,7 +50,11 @@ class WeekTray extends StatelessWidget {
       ].join('; '),
       child: CustomPaint(
         size: TrayGeometry.rect.size,
-        painter: _TrayPainter(week, t.dayInitials, GoogleFonts.youngSerif(fontSize: 13.5, color: EaselColors.cream, height: 1)),
+        painter: _TrayPainter(
+          week,
+          t.dayInitials,
+          GoogleFonts.youngSerif(fontSize: 13.5, color: EaselColors.cream, height: 1),
+        ),
       ),
     );
   }
@@ -62,23 +76,38 @@ class _TrayPainter extends CustomPainter {
       if (d.painted) {
         final r = Rect.fromCenter(center: c, width: 25, height: 21);
         // The cream ground shows round the daub's edge, as on the design.
-        canvas.drawPath(blobPath(r.inflate(1.4), seed + 1, wobble: 0.09), Paint()
-          ..color = EaselColors.cream.withValues(alpha: 0.9)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.5));
+        canvas.drawPath(
+          blobPath(r.inflate(1.4), seed + 1, wobble: 0.09),
+          Paint()
+            ..color = EaselColors.cream.withValues(alpha: 0.9)
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.5),
+        );
         paintWash(canvas, r, EaselColors.daub(d.pos), seed, opacity: 0.96, wobble: 0.09);
       } else if (d.isToday) {
         paintRing(canvas, Rect.fromCenter(center: c, width: 22, height: 22.5), EaselColors.cream, seed, width: 2.2);
         // A glint: today is the wet one.
-        canvas.drawOval(Rect.fromCenter(center: c + const Offset(-2, -3.2), width: 2.8, height: 2), Paint()
-          ..color = EaselColors.cream.withValues(alpha: 0.9)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.3));
+        canvas.drawOval(
+          Rect.fromCenter(center: c + const Offset(-2, -3.2), width: 2.8, height: 2),
+          Paint()
+            ..color = EaselColors.cream.withValues(alpha: 0.9)
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.3),
+        );
       } else if (d.isFuture) {
-        paintRing(canvas, Rect.fromCenter(center: c, width: 21.5, height: 22), EaselColors.cream, seed,
-            width: 1.6, opacity: 0.9);
+        paintRing(
+          canvas,
+          Rect.fromCenter(center: c, width: 21.5, height: 22),
+          EaselColors.cream,
+          seed,
+          width: 1.6,
+          opacity: 0.9,
+        );
       } else {
         // Missed: a dried water-mark, pigment only where the edge dried.
         final r = Rect.fromCenter(center: c, width: 22, height: 19);
-        canvas.drawPath(blobPath(r, seed, wobble: 0.13), Paint()..color = EaselColors.waterMark.withValues(alpha: 0.07));
+        canvas.drawPath(
+          blobPath(r, seed, wobble: 0.13),
+          Paint()..color = EaselColors.waterMark.withValues(alpha: 0.07),
+        );
         paintRing(canvas, r, EaselColors.waterMark, seed + 5, width: 1.5, opacity: 0.85);
       }
       _letter(canvas, initials[i], TrayGeometry.letters[i]);
@@ -87,12 +116,16 @@ class _TrayPainter extends CustomPainter {
 
   void _letter(Canvas canvas, String s, Offset centre) {
     final tp = TextPainter(
-      text: TextSpan(text: s, style: letterStyle.copyWith(shadows: const [Shadow(color: Color(0x553A1E0C), blurRadius: 1.2)])),
+      text: TextSpan(
+        text: s,
+        style: letterStyle.copyWith(shadows: const [Shadow(color: Color(0x553A1E0C), blurRadius: 1.2)]),
+      ),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, centre - Offset(tp.width / 2, tp.height / 2 + 0.5));
   }
 
   @override
-  bool shouldRepaint(_TrayPainter old) => old.week != week || old.initials != initials || old.letterStyle != letterStyle;
+  bool shouldRepaint(_TrayPainter old) =>
+      old.week != week || old.initials != initials || old.letterStyle != letterStyle;
 }

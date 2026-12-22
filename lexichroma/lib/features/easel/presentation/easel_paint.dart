@@ -21,11 +21,11 @@ abstract final class EaselColors {
 
   /// Pigments for the week tray daubs, by part of speech.
   static Color daub(String? pos) => switch (pos) {
-        'verb' => const Color(0xFFC8553D),
-        'adj' => const Color(0xFF3F8F6E),
-        'adv' => const Color(0xFF8E62B8),
-        _ => const Color(0xFF3F6FB0),
-      };
+    'verb' => const Color(0xFFC8553D),
+    'adj' => const Color(0xFF3F8F6E),
+    'adv' => const Color(0xFF8E62B8),
+    _ => const Color(0xFF3F6FB0),
+  };
 }
 
 /// A closed, irregular ellipse inside [r]: a few low harmonics so it reads as
@@ -54,24 +54,33 @@ void paintWash(Canvas canvas, Rect r, Color color, int seed, {double opacity = 0
   final rnd = math.Random(seed * 7 + 3);
   final body = blobPath(r, seed, wobble: wobble);
   canvas.saveLayer(r.inflate(r.shortestSide * 0.4), Paint());
-  canvas.drawPath(body, Paint()
-    ..color = color.withValues(alpha: opacity)
-    ..maskFilter = MaskFilter.blur(BlurStyle.normal, r.shortestSide * 0.02 + 0.3));
+  canvas.drawPath(
+    body,
+    Paint()
+      ..color = color.withValues(alpha: opacity)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r.shortestSide * 0.02 + 0.3),
+  );
   // A paler bloom where the water pushed the pigment out.
   final inner = Rect.fromCenter(
     center: r.center + Offset((rnd.nextDouble() - 0.5) * r.width * 0.15, (rnd.nextDouble() - 0.5) * r.height * 0.15),
     width: r.width * 0.62,
     height: r.height * 0.58,
   );
-  canvas.drawPath(blobPath(inner, seed + 11, wobble: wobble * 1.4), Paint()
-    ..color = Colors.white.withValues(alpha: 0.16)
-    ..maskFilter = MaskFilter.blur(BlurStyle.normal, r.shortestSide * 0.08));
+  canvas.drawPath(
+    blobPath(inner, seed + 11, wobble: wobble * 1.4),
+    Paint()
+      ..color = Colors.white.withValues(alpha: 0.16)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r.shortestSide * 0.08),
+  );
   // Pigment pools at the rim.
-  canvas.drawPath(body, Paint()
-    ..color = Color.lerp(color, Colors.black, 0.18)!.withValues(alpha: opacity * 0.55)
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = r.shortestSide * 0.045 + 0.4
-    ..maskFilter = MaskFilter.blur(BlurStyle.normal, r.shortestSide * 0.02 + 0.3));
+  canvas.drawPath(
+    body,
+    Paint()
+      ..color = Color.lerp(color, Colors.black, 0.18)!.withValues(alpha: opacity * 0.55)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = r.shortestSide * 0.045 + 0.4
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, r.shortestSide * 0.02 + 0.3),
+  );
   // Granulation.
   final speck = Paint()..blendMode = BlendMode.srcATop;
   final n = (r.width * r.height / 30).clamp(8, 400).toInt();
@@ -86,7 +95,14 @@ void paintWash(Canvas canvas, Rect r, Color color, int seed, {double opacity = 0
 
 /// [paintWash] as a widget filling its box.
 class WashBlob extends StatelessWidget {
-  const WashBlob({super.key, required this.color, required this.seed, this.opacity = 0.85, this.wobble = 0.1, this.child});
+  const WashBlob({
+    super.key,
+    required this.color,
+    required this.seed,
+    this.opacity = 0.85,
+    this.wobble = 0.1,
+    this.child,
+  });
   final Color color;
   final int seed;
   final double opacity;
@@ -105,7 +121,8 @@ class _WashBlobPainter extends CustomPainter {
   final double opacity, wobble;
 
   @override
-  void paint(Canvas canvas, Size size) => paintWash(canvas, Offset.zero & size, color, seed, opacity: opacity, wobble: wobble);
+  void paint(Canvas canvas, Size size) =>
+      paintWash(canvas, Offset.zero & size, color, seed, opacity: opacity, wobble: wobble);
 
   @override
   bool shouldRepaint(_WashBlobPainter old) =>
@@ -174,18 +191,19 @@ class OpenBookGlyph extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..strokeCap = StrokeCap.round;
     canvas.drawPath(
-        Path()
-          ..moveTo(12, 6.5)
-          ..cubicTo(10, 5, 6.5, 4.5, 3, 5)
-          ..lineTo(3, 18.5)
-          ..cubicTo(6.5, 18, 10, 18.5, 12, 20)
-          ..cubicTo(14, 18.5, 17.5, 18, 21, 18.5)
-          ..lineTo(21, 5)
-          ..cubicTo(17.5, 4.5, 14, 5, 12, 6.5)
-          ..close()
-          ..moveTo(12, 6.5)
-          ..lineTo(12, 20),
-        paint);
+      Path()
+        ..moveTo(12, 6.5)
+        ..cubicTo(10, 5, 6.5, 4.5, 3, 5)
+        ..lineTo(3, 18.5)
+        ..cubicTo(6.5, 18, 10, 18.5, 12, 20)
+        ..cubicTo(14, 18.5, 17.5, 18, 21, 18.5)
+        ..lineTo(21, 5)
+        ..cubicTo(17.5, 4.5, 14, 5, 12, 6.5)
+        ..close()
+        ..moveTo(12, 6.5)
+        ..lineTo(12, 20),
+      paint,
+    );
   }
 
   @override
@@ -207,15 +225,16 @@ class SpeakerGlyph extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..strokeCap = StrokeCap.round;
     canvas.drawPath(
-        Path()
-          ..moveTo(4, 9.5)
-          ..lineTo(7.5, 9.5)
-          ..lineTo(12, 5.5)
-          ..lineTo(12, 18.5)
-          ..lineTo(7.5, 14.5)
-          ..lineTo(4, 14.5)
-          ..close(),
-        paint);
+      Path()
+        ..moveTo(4, 9.5)
+        ..lineTo(7.5, 9.5)
+        ..lineTo(12, 5.5)
+        ..lineTo(12, 18.5)
+        ..lineTo(7.5, 14.5)
+        ..lineTo(4, 14.5)
+        ..close(),
+      paint,
+    );
     canvas.drawArc(Rect.fromCircle(center: const Offset(12, 12), radius: 3.6), -0.9, 1.8, false, paint);
     canvas.drawArc(Rect.fromCircle(center: const Offset(12, 12), radius: 7), -0.9, 1.8, false, paint);
   }
@@ -227,7 +246,14 @@ class SpeakerGlyph extends CustomPainter {
 /// Comes into focus as [value] goes 0 → 1: fades in, un-blurs from [blur]
 /// and rises [rise] px. Fully transparent children don't take taps.
 class FocusIn extends StatelessWidget {
-  const FocusIn({super.key, required this.value, required this.child, this.blur = 5, this.rise = 10, this.scaleFrom = 1});
+  const FocusIn({
+    super.key,
+    required this.value,
+    required this.child,
+    this.blur = 5,
+    this.rise = 10,
+    this.scaleFrom = 1,
+  });
   final double value;
   final double blur;
   final double rise;
@@ -241,7 +267,12 @@ class FocusIn extends StatelessWidget {
     if (v <= 0) return IgnorePointer(child: Opacity(opacity: 0, child: child));
     final sigma = blur * (1 - v);
     Widget w = child;
-    if (sigma > 0.05) w = ImageFiltered(imageFilter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma), child: w);
+    if (sigma > 0.05) {
+      w = ImageFiltered(
+        imageFilter: ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
+        child: w,
+      );
+    }
     final scale = scaleFrom + (1 - scaleFrom) * v;
     return Opacity(
       opacity: v,

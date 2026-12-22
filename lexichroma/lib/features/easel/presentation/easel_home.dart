@@ -46,12 +46,22 @@ const canvasSize = Size(320, 223);
 /// canvas, tray) hangs from the top; the paper section and the tab bar sit
 /// on the bottom, so on a shorter screen the paper covers the easel's legs.
 class EaselHome extends ConsumerWidget {
-  const EaselHome({super.key, this.overlay, this.reveal = const EaselReveal.shown(), this.pip = const PipLayer()});
+  const EaselHome({
+    super.key,
+    this.overlay,
+    this.underlay,
+    this.reveal = const EaselReveal.shown(),
+    this.pip = const PipLayer(),
+  });
+
+  /// Stacked over the backdrop but under the canvas and easel (Pip's first
+  /// stretch of flight), in design units.
+  final Widget Function(BuildContext context, double stageHeight)? underlay;
 
   /// Pip on the canvas (hidden while the daily arrival flies him in).
   final Widget? pip;
 
-  /// Stacked over the whole stage in design units (Pip, the arrival).
+  /// Stacked over the whole stage, bottom section included (the arrival).
   final Widget Function(BuildContext context, double stageHeight)? overlay;
 
   /// How far each part of the bottom section has come into view.
@@ -61,26 +71,35 @@ class EaselHome extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return ColoredBox(
       color: EaselColors.paper,
-      child: LayoutBuilder(builder: (context, box) {
-        final s = box.maxWidth / designWidth;
-        final h = box.maxHeight / s;
-        // The design leaves 47 pt for the status bar; taller insets push the header down.
-        final extraTop = ((MediaQuery.paddingOf(context).top / s) - 47).clamp(0.0, 40.0);
-        return FittedBox(
-          fit: BoxFit.fitWidth,
-          alignment: Alignment.topCenter,
-          child: SizedBox(
-            width: designWidth,
-            height: h,
-            child: MediaQuery.removePadding(
-              context: context,
-              removeTop: true,
-              removeBottom: true,
-              child: _Stage(height: h, extraTop: extraTop, overlay: overlay, reveal: reveal, pip: pip),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final s = box.maxWidth / designWidth;
+          final h = box.maxHeight / s;
+          // The design leaves 47 pt for the status bar; taller insets push the header down.
+          final extraTop = ((MediaQuery.paddingOf(context).top / s) - 47).clamp(0.0, 40.0);
+          return FittedBox(
+            fit: BoxFit.fitWidth,
+            alignment: Alignment.topCenter,
+            child: SizedBox(
+              width: designWidth,
+              height: h,
+              child: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                removeBottom: true,
+                child: _Stage(
+                  height: h,
+                  extraTop: extraTop,
+                  overlay: overlay,
+                  underlay: underlay,
+                  reveal: reveal,
+                  pip: pip,
+                ),
+              ),
             ),
-          ),
-        );
-      }),
+          );
+        },
+      ),
     );
   }
 }
@@ -96,13 +115,7 @@ class EaselReveal {
     required this.learn,
     required this.tabs,
   });
-  const EaselReveal.shown()
-      : band = 1,
-        stroke = 1,
-        glyphs = null,
-        ipa = 1,
-        learn = 1,
-        tabs = null;
+  const EaselReveal.shown() : band = 1, stroke = 1, glyphs = null, ipa = 1, learn = 1, tabs = null;
 
   final double band;
 
@@ -119,8 +132,16 @@ class EaselReveal {
 }
 
 class _Stage extends ConsumerWidget {
-  const _Stage({required this.height, required this.extraTop, required this.overlay, required this.reveal, required this.pip});
+  const _Stage({
+    required this.height,
+    required this.extraTop,
+    required this.overlay,
+    required this.underlay,
+    required this.reveal,
+    required this.pip,
+  });
   final Widget? pip;
+  final Widget Function(BuildContext context, double stageHeight)? underlay;
   final double height;
   final double extraTop;
   final Widget Function(BuildContext context, double stageHeight)? overlay;
@@ -134,25 +155,70 @@ class _Stage extends ConsumerWidget {
     return Stack(
       clipBehavior: Clip.hardEdge,
       children: [
-        Positioned(left: 0, top: 0, width: designWidth, height: designHeight, child: _SkyImage(sky: sky, asset: (p) => p.backdrop)),
-        Positioned(left: 0, top: 0, width: designWidth, height: designHeight, child: SceneLife(sky: sky)),
+        Positioned(
+          key: const ValueKey('backdrop'),
+          left: 0,
+          top: 0,
+          width: designWidth,
+          height: designHeight,
+          child: _SkyImage(sky: sky, asset: (p) => p.backdrop),
+        ),
+        Positioned(
+          key: const ValueKey('life'),
+          left: 0,
+          top: 0,
+          width: designWidth,
+          height: designHeight,
+          child: SceneLife(sky: sky),
+        ),
+        if (underlay != null) Positioned.fill(key: const ValueKey('underlay'), child: underlay!(context, height)),
         if (week != null)
           Positioned(
+            key: const ValueKey('canvas'),
             left: 0,
             top: 0,
             child: Transform(
               transform: canvasTransform,
-              child: SizedBox.fromSize(size: canvasSize, child: _CanvasPainting(week: week, sky: sky)),
+              child: SizedBox.fromSize(
+                size: canvasSize,
+                child: _CanvasPainting(week: week, sky: sky),
+              ),
             ),
           ),
-        Positioned(left: 278, top: 324, width: 24, height: 34, child: _SkyImage(sky: sky, asset: (p) => p.lantern)),
+        Positioned(
+          key: const ValueKey('lantern'),
+          left: 278,
+          top: 324,
+          width: 24,
+          height: 34,
+          child: _SkyImage(sky: sky, asset: (p) => p.lantern),
+        ),
         if (week != null)
-          Positioned.fromRect(rect: TrayGeometry.rect, child: WeekTray(week: week)),
-        if (pip != null) Positioned(left: 0, top: 0, width: designWidth, height: designHeight, child: pip!),
-        Positioned(left: 24, top: 40 + extraTop, right: 70, child: _DateLine(dark: sky.main.dark)),
-        Positioned(right: 14, top: 41 + extraTop, child: _SettingsButton(dark: sky.main.dark)),
+          Positioned.fromRect(
+            rect: TrayGeometry.rect,
+            child: WeekTray(week: week),
+          ),
+        if (pip != null)
+          Positioned(
+            key: const ValueKey('pip'),
+            left: 0,
+            top: 0,
+            width: designWidth,
+            height: designHeight,
+            child: pip!,
+          ),
+        Positioned(
+          left: 24,
+          top: 40 + extraTop,
+          right: 70,
+          child: _DateLine(dark: sky.main.dark),
+        ),
+        Positioned(
+          right: 14,
+          top: 41 + extraTop,
+          child: _SettingsButton(dark: sky.main.dark),
+        ),
         Positioned(left: 20, top: 92 + extraTop, child: const _SignTag()),
-        if (overlay != null) Positioned.fill(child: overlay!(context, height)),
         // The paper: a torn sheet across the bottom, its painted edge at y ≈ 612.
         Positioned(
           left: 0,
@@ -166,7 +232,12 @@ class _Stage extends ConsumerWidget {
             ),
           ),
         ),
-        Positioned(left: 24, top: 674 + bottom, width: 216, child: _WordBlock(reveal: reveal)),
+        Positioned(
+          left: 24,
+          top: 674 + bottom,
+          width: 216,
+          child: _WordBlock(reveal: reveal),
+        ),
         Positioned(
           left: 246,
           top: 664 + bottom,
@@ -185,6 +256,7 @@ class _Stage extends ConsumerWidget {
             onSelect: (i) => StatefulNavigationShell.maybeOf(context)?.goBranch(i, initialLocation: i == 0),
           ),
         ),
+        if (overlay != null) Positioned.fill(key: const ValueKey('overlay'), child: overlay!(context, height)),
       ],
     );
   }
@@ -239,12 +311,12 @@ class _SkyImageState extends State<_SkyImage> {
 /// Multiply tints that match the canvas paper to each backdrop's light
 /// (sampled from the backdrops); night is lit by the lantern instead.
 Color _canvasTint(DayPhase p) => switch (p) {
-      DayPhase.dawn => const Color(0xFFF8E5DD),
-      DayPhase.golden => const Color(0xFFF9E8DA),
-      DayPhase.dusk => const Color(0xFFF6EEE2),
-      DayPhase.night => const Color(0xFFFFF3DA),
-      DayPhase.noon => const Color(0xFFFFFFFF),
-    };
+  DayPhase.dawn => const Color(0xFFF8E5DD),
+  DayPhase.golden => const Color(0xFFF9E8DA),
+  DayPhase.dusk => const Color(0xFFF6EEE2),
+  DayPhase.night => const Color(0xFFFFF3DA),
+  DayPhase.noon => const Color(0xFFFFFFFF),
+};
 
 /// This week's painting on the canvas, each painted day one layer; a newly
 /// painted day brushes in while the home is on screen. Taps open the painting.
@@ -262,11 +334,16 @@ class _CanvasPainting extends ConsumerWidget {
     final painted = paintedLayers(week);
     final animate = painted.difference(revealed).toList()..sort();
     final painting = current.painting;
-    final tint = sky.next == null ? _canvasTint(sky.phase) : Color.lerp(_canvasTint(sky.phase), _canvasTint(sky.next!), sky.mix)!;
-    final glow = sky.phase == DayPhase.night ? 1 - (sky.next == null ? 0 : sky.mix) : (sky.next == DayPhase.night ? sky.mix : 0.0);
+    final tint = sky.next == null
+        ? _canvasTint(sky.phase)
+        : Color.lerp(_canvasTint(sky.phase), _canvasTint(sky.next!), sky.mix)!;
+    final glow = sky.phase == DayPhase.night
+        ? 1 - (sky.next == null ? 0 : sky.mix)
+        : (sky.next == DayPhase.night ? sky.mix : 0.0);
     return Semantics(
       button: true,
-      label: '${t.weeklyPainting}: ${current.signed ? '${painting.artist}, ${painting.title}' : t.unsigned}. '
+      label:
+          '${t.weeklyPainting}: ${current.signed ? '${painting.artist}, ${painting.title}' : t.unsigned}. '
           '${t.layersPainted(painted.length)}',
       excludeSemantics: true,
       child: GestureDetector(
@@ -303,7 +380,14 @@ class _CanvasLight extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    if (tint != const Color(0xFFFFFFFF)) canvas.drawRect(rect, Paint()..color = tint..blendMode = BlendMode.multiply);
+    if (tint != const Color(0xFFFFFFFF)) {
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..color = tint
+          ..blendMode = BlendMode.multiply,
+      );
+    }
     // Edges of the sheet catch less light.
     canvas.drawRect(
       rect,
@@ -320,11 +404,14 @@ class _CanvasLight extends CustomPainter {
         c,
         260,
         Paint()
-          ..shader = RadialGradient(colors: [
-            EaselColors.lantern.withValues(alpha: 0.6 * glow),
-            EaselColors.lantern.withValues(alpha: 0.2 * glow),
-            EaselColors.lantern.withValues(alpha: 0),
-          ], stops: const [0, 0.45, 1]).createShader(Rect.fromCircle(center: c, radius: 260))
+          ..shader = RadialGradient(
+            colors: [
+              EaselColors.lantern.withValues(alpha: 0.6 * glow),
+              EaselColors.lantern.withValues(alpha: 0.2 * glow),
+              EaselColors.lantern.withValues(alpha: 0),
+            ],
+            stops: const [0, 0.45, 1],
+          ).createShader(Rect.fromCircle(center: c, radius: 260))
           ..blendMode = BlendMode.screen,
       );
     }
@@ -373,20 +460,23 @@ class _SettingsButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-        button: true,
-        label: L10n.of(context).settings,
-        excludeSemantics: true,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => context.push('/settings'),
-          child: SizedBox.square(
-            dimension: 44,
-            child: Center(
-              child: CustomPaint(size: const Size.square(24), painter: SunGlyph(dark ? EaselColors.cream : EaselColors.ink)),
-            ),
+    button: true,
+    label: L10n.of(context).settings,
+    excludeSemantics: true,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => context.push('/settings'),
+      child: SizedBox.square(
+        dimension: 44,
+        child: Center(
+          child: CustomPaint(
+            size: const Size.square(24),
+            painter: SunGlyph(dark ? EaselColors.cream : EaselColors.ink),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 /// While a week's quiz is open (this week's or last week's), a quiet
@@ -411,8 +501,15 @@ class _SignTag extends ConsumerWidget {
           children: [
             StrokeIcon(StrokeIcons.feather, color: color, size: 18),
             const SizedBox(width: 6),
-            Text(L10n.of(context).signThePainting,
-                style: GoogleFonts.cormorantGaramond(fontSize: 18, fontStyle: FontStyle.italic, fontWeight: FontWeight.w600, color: color)),
+            Text(
+              L10n.of(context).signThePainting,
+              style: GoogleFonts.cormorantGaramond(
+                fontSize: 18,
+                fontStyle: FontStyle.italic,
+                fontWeight: FontWeight.w600,
+                color: color,
+              ),
+            ),
           ],
         ),
       ),
@@ -427,10 +524,10 @@ WordEntry? easelWord(WidgetRef ref) {
 }
 
 Color stoneColor(Rarity r) => switch (r) {
-      Rarity.literate => const Color(0xFF3E9A7E),
-      Rarity.rare => const Color(0xFFD04A30),
-      Rarity.deepCut => const Color(0xFF2E4A9E),
-    };
+  Rarity.literate => const Color(0xFF3E9A7E),
+  Rarity.rare => const Color(0xFFD04A30),
+  Rarity.deepCut => const Color(0xFF2E4A9E),
+};
 
 class _WordBlock extends ConsumerWidget {
   const _WordBlock({required this.reveal});
@@ -449,7 +546,13 @@ class _WordBlock extends ConsumerWidget {
         Stack(
           clipBehavior: Clip.none,
           children: [
-            Positioned(left: -8, top: -22, width: 260, height: 80, child: WordStroke(color: stoneColor(entry.rarity), sweep: reveal.stroke)),
+            Positioned(
+              left: -8,
+              top: -22,
+              width: 260,
+              height: 80,
+              child: WordStroke(color: stoneColor(entry.rarity), sweep: reveal.stroke),
+            ),
             Headword(word: entry.word, glyphs: reveal.glyphs),
           ],
         ),
@@ -466,13 +569,13 @@ class _WordBlock extends ConsumerWidget {
                     ipa.startsWith('/') || ipa.startsWith('[') ? ipa : '/$ipa/',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: LexiText.ipa(EaselColors.ink.withValues(alpha: 0.7), size: 15).copyWith(fontStyle: FontStyle.normal),
+                    style: LexiText.ipa(
+                      EaselColors.ink.withValues(alpha: 0.7),
+                      size: 15,
+                    ).copyWith(fontStyle: FontStyle.normal),
                   ),
                 ),
-              if (audio != null) ...[
-                const SizedBox(width: 8),
-                _SpeakerButton(url: audio),
-              ],
+              if (audio != null) ...[const SizedBox(width: 8), _SpeakerButton(url: audio)],
             ],
           ),
         ),
@@ -506,8 +609,7 @@ class Headword extends StatelessWidget {
             : Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (var i = 0; i < letters.length; i++)
-                    _Glyph(letter: letters[i], value: i < g.length ? g[i] : 1),
+                  for (var i = 0; i < letters.length; i++) _Glyph(letter: letters[i], value: i < g.length ? g[i] : 1),
                 ],
               ),
       ),
@@ -577,24 +679,26 @@ class _SpeakerButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => Semantics(
-        button: true,
-        label: L10n.of(context).listen,
-        excludeSemantics: true,
-        child: GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          onTap: () => ref.read(audioPlayerProvider).play(url),
-          child: SizedBox.square(
-            dimension: 34,
-            child: WashBlob(
-              color: EaselColors.ochre,
-              seed: 7,
-              opacity: 0.8,
-              wobble: 0.08,
-              child: Center(child: CustomPaint(size: const Size.square(18), painter: SpeakerGlyph(EaselColors.ink))),
-            ),
+    button: true,
+    label: L10n.of(context).listen,
+    excludeSemantics: true,
+    child: GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => ref.read(audioPlayerProvider).play(url),
+      child: SizedBox.square(
+        dimension: 34,
+        child: WashBlob(
+          color: EaselColors.ochre,
+          seed: 7,
+          opacity: 0.8,
+          wobble: 0.08,
+          child: Center(
+            child: CustomPaint(size: const Size.square(18), painter: SpeakerGlyph(EaselColors.ink)),
           ),
         ),
-      );
+      ),
+    ),
+  );
 }
 
 class _LearnButton extends ConsumerWidget {

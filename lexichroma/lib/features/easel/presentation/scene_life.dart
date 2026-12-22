@@ -40,14 +40,33 @@ class _SceneLifeState extends State<SceneLife> with SingleTickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     if (MediaQuery.disableAnimationsOf(context)) return const SizedBox.shrink();
-    final birds = _amount(widget.sky, (p) => switch (p) { DayPhase.night => 0, DayPhase.dusk => 0.6, _ => 1 });
-    final flies = _amount(widget.sky, (p) => switch (p) { DayPhase.night => 1, DayPhase.dusk => 0.55, _ => 0 });
+    final birds = _amount(
+      widget.sky,
+      (p) => switch (p) {
+        DayPhase.night => 0,
+        DayPhase.dusk => 0.6,
+        _ => 1,
+      },
+    );
+    final flies = _amount(
+      widget.sky,
+      (p) => switch (p) {
+        DayPhase.night => 1,
+        DayPhase.dusk => 0.55,
+        _ => 0,
+      },
+    );
     final dark = widget.sky.main.dark;
     return IgnorePointer(
       child: RepaintBoundary(
         child: CustomPaint(
           size: Size.infinite,
-          painter: _LifePainter(_time, birds: birds, flies: flies, birdColor: dark ? const Color(0xFF2B2A3E) : const Color(0xFF55586E)),
+          painter: _LifePainter(
+            _time,
+            birds: birds,
+            flies: flies,
+            birdColor: dark ? const Color(0xFF2B2A3E) : const Color(0xFF55586E),
+          ),
         ),
       ),
     );
@@ -117,11 +136,17 @@ class _LifePainter extends CustomPainter {
       final a = flies * (0.15 + 0.85 * pulse);
       if (a < 0.02) continue;
       final c = Offset(x, y);
-      canvas.drawCircle(c, 7, Paint()
-        ..shader = RadialGradient(colors: [
-          const Color(0xFFF6F2A2).withValues(alpha: 0.55 * a),
-          const Color(0xFFF6F2A2).withValues(alpha: 0),
-        ]).createShader(Rect.fromCircle(center: c, radius: 7)));
+      canvas.drawCircle(
+        c,
+        7,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              const Color(0xFFF6F2A2).withValues(alpha: 0.55 * a),
+              const Color(0xFFF6F2A2).withValues(alpha: 0),
+            ],
+          ).createShader(Rect.fromCircle(center: c, radius: 7)),
+      );
       canvas.drawCircle(c, 1.3, Paint()..color = const Color(0xFFFFFDE0).withValues(alpha: a));
     }
   }

@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../features/collection/presentation/chroma_screen.dart';
 import '../features/collection/presentation/word_detail_screen.dart';
 import '../features/easel/presentation/easel_tab_bar.dart';
-import '../features/easel/presentation/easel_home.dart';
+import '../features/easel/presentation/arrival_view.dart';
 import '../core/day_key.dart';
 import '../features/painting/presentation/gallery_screen.dart';
 import '../features/painting/presentation/painting_screen.dart';
@@ -81,7 +81,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _TabShell(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [GoRoute(path: '/atelier', builder: (context, state) => const EaselHome())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/atelier', builder: (context, state) => const EaselScreen())]),
           StatefulShellBranch(routes: [GoRoute(path: '/chroma', builder: (context, state) => const ChromaScreen())]),
           StatefulShellBranch(routes: [GoRoute(path: '/gallery', builder: (context, state) => const GalleryScreen())]),
         ],

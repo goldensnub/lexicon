@@ -29,8 +29,7 @@ class EaselTabBar extends StatelessWidget {
             value: reveal?[i] ?? 1,
             blur: 4,
             rise: 10,
-            child:
-            _TabItem(
+            child: _TabItem(
               icon: items[i].$1,
               label: items[i].$2,
               color: EaselColors.tabs[i],

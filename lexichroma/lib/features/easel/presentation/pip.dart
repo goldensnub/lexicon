@@ -144,14 +144,17 @@ class _PipLayerState extends ConsumerState<PipLayer> with SingleTickerProviderSt
     if (asleep) {
       // Two poses, 1.2 s each: the in-breath stretches him wider and lower.
       final inBreath = !still && (_seconds % _sleepCycle) >= _sleepCycle / 2;
-      return Stack(clipBehavior: Clip.none, children: [
-        PipSprite(
-          pose: PipPose.sleep,
-          topLeft: motion.perch,
-          scale: inBreath ? const Offset(1.025, 0.975) : const Offset(1, 1),
-          pivot: PipSize.feet,
-        ),
-      ]);
+      return Stack(
+        clipBehavior: Clip.none,
+        children: [
+          PipSprite(
+            pose: PipPose.sleep,
+            topLeft: motion.perch,
+            scale: inBreath ? const Offset(1.025, 0.975) : const Offset(1, 1),
+            pivot: PipSize.feet,
+          ),
+        ],
+      );
     }
 
     final idle = motion.idle;
@@ -173,25 +176,28 @@ class _PipLayerState extends ConsumerState<PipLayer> with SingleTickerProviderSt
       }
     }
 
-    return Stack(clipBehavior: Clip.none, children: [
-      PipSprite(
-        pose: pose,
-        topLeft: topLeft,
-        facing: facing,
-        rotation: pose == PipPose.tilt ? -7 : 0,
-        pivot: PipSize.neck,
-      ),
-      Positioned(
-        left: topLeft.dx + 20,
-        top: topLeft.dy + 10,
-        width: PipSize.box - 40,
-        height: PipSize.box - 10,
-        child: GestureDetector(
-          behavior: HitTestBehavior.translucent,
-          onTap: () => setState(() => _pokedAt = _now),
-          child: Semantics(label: 'Pip', child: const SizedBox.expand()),
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        PipSprite(
+          pose: pose,
+          topLeft: topLeft,
+          facing: facing,
+          rotation: pose == PipPose.tilt ? -7 : 0,
+          pivot: PipSize.neck,
         ),
-      ),
-    ]);
+        Positioned(
+          left: topLeft.dx + 20,
+          top: topLeft.dy + 10,
+          width: PipSize.box - 40,
+          height: PipSize.box - 10,
+          child: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () => setState(() => _pokedAt = _now),
+            child: Semantics(label: 'Pip', child: const SizedBox.expand()),
+          ),
+        ),
+      ],
+    );
   }
 }

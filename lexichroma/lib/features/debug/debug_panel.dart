@@ -9,6 +9,7 @@ import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../atelier/application/hub_stats.dart';
 import '../collection/application/collection_controller.dart';
+import '../easel/application/arrival.dart';
 import '../easel/application/sky.dart';
 import '../painting/application/painting_providers.dart';
 import '../practice/application/practice_providers.dart';
@@ -104,6 +105,15 @@ class DebugPanel extends ConsumerWidget {
                   onSelected: (_) => ref.read(skyProvider.notifier).pin(phase),
                 ),
             ],
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () {
+              ref.read(arrivalProvider.notifier).replay();
+              context.go('/atelier');
+            },
+            icon: const Icon(Icons.mail_outline, size: 20),
+            label: const Text('Bring today’s letter again'),
           ),
           const SizedBox(height: 12),
 
