@@ -1,0 +1,1499 @@
+{
+ "day": [
+  {
+   "name": "sky.0",
+   "file": "sky_0.webp",
+   "blend": "multiply",
+   "rect": [
+    0.0,
+    0.0,
+    390.0,
+    357.0
+   ]
+  },
+  {
+   "name": "sun.0",
+   "file": "sun_0.webp",
+   "blend": "screen",
+   "rect": [
+    73.67,
+    70.67,
+    140.67,
+    140.67
+   ],
+   "anim": "moonGlow 5s"
+  },
+  {
+   "name": "sun.1",
+   "file": "sun_1.webp",
+   "blend": "screen",
+   "rect": [
+    105.33,
+    102.33,
+    77.33,
+    77.33
+   ]
+  },
+  {
+   "name": "sun.2",
+   "file": "sun_2.webp",
+   "blend": "normal",
+   "rect": [
+    118.0,
+    115.0,
+    52.0,
+    51.33
+   ]
+  },
+  {
+   "name": "d2_sketch.0",
+   "file": "d2_sketch_0.webp",
+   "blend": "normal",
+   "rect": [
+    184.67,
+    127.0,
+    205.33,
+    143.0
+   ]
+  },
+  {
+   "name": "cloud0",
+   "file": "cloud0.webp",
+   "blend": "normal",
+   "rect": [
+    152.33,
+    31.33,
+    237.67,
+    265.0
+   ]
+  },
+  {
+   "name": "cloud1",
+   "file": "cloud1.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    107.0,
+    169.0,
+    144.33
+   ]
+  },
+  {
+   "name": "cloud2",
+   "file": "cloud2.webp",
+   "blend": "normal",
+   "rect": [
+    124.33,
+    245.0,
+    130.33,
+    63.0
+   ]
+  },
+  {
+   "name": "cloud3",
+   "file": "cloud3.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    98.0,
+    96.33,
+    57.33
+   ]
+  },
+  {
+   "name": "cloud4",
+   "file": "cloud4.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    148.0,
+    57.0,
+    66.0
+   ]
+  },
+  {
+   "name": "flock",
+   "file": "flock.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    138.67,
+    49.0,
+    100.0
+   ]
+  },
+  {
+   "name": "d0_paint.0",
+   "file": "d0_paint_0.webp",
+   "blend": "multiply",
+   "rect": [
+    0.0,
+    281.0,
+    390.0,
+    93.0
+   ]
+  },
+  {
+   "name": "d0_sketch.0",
+   "file": "d0_sketch_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    280.67,
+    390.0,
+    49.33
+   ]
+  },
+  {
+   "name": "meadow.0",
+   "file": "meadow_0.webp",
+   "blend": "multiply",
+   "rect": [
+    0.0,
+    335.67,
+    390.0,
+    508.33
+   ]
+  },
+  {
+   "name": "d1_paint.0",
+   "file": "d1_paint_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    325.0,
+    390.0,
+    26.33
+   ]
+  },
+  {
+   "name": "cloud_shadow0",
+   "file": "cloud_shadow0.webp",
+   "blend": "multiply",
+   "rect": [
+    0.0,
+    368.0,
+    223.67,
+    84.0
+   ]
+  },
+  {
+   "name": "cloud_shadow1",
+   "file": "cloud_shadow1.webp",
+   "blend": "multiply",
+   "rect": [
+    0.0,
+    424.33,
+    198.67,
+    111.33
+   ]
+  },
+  {
+   "name": "easel_shadow.0",
+   "file": "easel_shadow_0.webp",
+   "blend": "multiply",
+   "rect": [
+    0.0,
+    534.0,
+    299.67,
+    206.33
+   ]
+  },
+  {
+   "name": "d3_paint.0",
+   "file": "d3_paint_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    349.67,
+    390.0,
+    494.33
+   ]
+  },
+  {
+   "name": "d5_paint.0",
+   "file": "d5_paint_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    107.67,
+    77.67,
+    26.67
+   ],
+   "anim": "birds 18s"
+  },
+  {
+   "name": "d6_paint.0",
+   "file": "d6_paint_0.webp",
+   "blend": "soft-light",
+   "rect": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ]
+  },
+  {
+   "name": "butterfly",
+   "file": "butterfly.webp",
+   "blend": "normal",
+   "rect": [
+    241.67,
+    465.33,
+    16.67,
+    12.67
+   ]
+  },
+  {
+   "name": "petal0.0",
+   "file": "petal0_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    439.0,
+    10.33,
+    10.33
+   ]
+  },
+  {
+   "name": "petal1.0",
+   "file": "petal1_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    636.0,
+    10.33,
+    10.33
+   ]
+  },
+  {
+   "name": "petal2.0",
+   "file": "petal2_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    506.0,
+    10.33,
+    10.33
+   ]
+  },
+  {
+   "name": "petal3.0",
+   "file": "petal3_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    421.0,
+    10.33,
+    10.33
+   ]
+  },
+  {
+   "name": "petal4.0",
+   "file": "petal4_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    424.0,
+    10.33,
+    10.33
+   ]
+  },
+  {
+   "name": "petal5.0",
+   "file": "petal5_0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    444.0,
+    10.33,
+    10.33
+   ]
+  },
+  {
+   "name": "easel_back.0",
+   "file": "easel_back_0.webp",
+   "blend": "multiply",
+   "rect": [
+    158.33,
+    132.0,
+    52.33,
+    413.67
+   ]
+  },
+  {
+   "name": "easel_front.0",
+   "file": "easel_front_0.webp",
+   "blend": "multiply",
+   "rect": [
+    90.33,
+    368.0,
+    223.0,
+    281.33
+   ]
+  },
+  {
+   "name": "easel_front.1",
+   "file": "easel_front_1.webp",
+   "blend": "normal",
+   "rect": [
+    88.67,
+    357.0,
+    234.67,
+    53.0
+   ]
+  },
+  {
+   "name": "easel_front.2",
+   "file": "easel_front_2.webp",
+   "blend": "multiply",
+   "rect": [
+    89.33,
+    352.0,
+    236.0,
+    58.33
+   ]
+  },
+  {
+   "name": "easel_front.3",
+   "file": "easel_front_3.webp",
+   "blend": "normal",
+   "rect": [
+    119.0,
+    163.0,
+    155.33,
+    196.33
+   ]
+  },
+  {
+   "name": "easel_front.4",
+   "file": "easel_front_4.webp",
+   "blend": "multiply",
+   "rect": [
+    182.0,
+    163.0,
+    32.33,
+    34.67
+   ]
+  },
+  {
+   "name": "lantern.0",
+   "file": "lantern_0.webp",
+   "blend": "normal",
+   "rect": [
+    280.0,
+    336.33,
+    19.33,
+    24.33
+   ]
+  },
+  {
+   "name": "lantern.1",
+   "file": "lantern_1.webp",
+   "blend": "multiply",
+   "rect": [
+    280.0,
+    336.33,
+    19.33,
+    24.33
+   ]
+  },
+  {
+   "name": "lantern.2",
+   "file": "lantern_2.webp",
+   "blend": "normal",
+   "rect": [
+    282.33,
+    339.67,
+    13.67,
+    18.0
+   ]
+  },
+  {
+   "name": "lantern.3",
+   "file": "lantern_3.webp",
+   "blend": "multiply",
+   "rect": [
+    282.33,
+    339.67,
+    13.67,
+    18.0
+   ]
+  },
+  {
+   "name": "lantern.4",
+   "file": "lantern_4.webp",
+   "blend": "normal",
+   "rect": [
+    278.67,
+    329.0,
+    22.67,
+    13.0
+   ]
+  },
+  {
+   "name": "lantern.5",
+   "file": "lantern_5.webp",
+   "blend": "multiply",
+   "rect": [
+    278.67,
+    329.0,
+    22.67,
+    13.0
+   ]
+  },
+  {
+   "name": "lantern.6",
+   "file": "lantern_6.webp",
+   "blend": "normal",
+   "rect": [
+    284.33,
+    324.67,
+    11.33,
+    7.33
+   ]
+  },
+  {
+   "name": "lantern_glow",
+   "file": "lantern_glow.webp",
+   "blend": "normal",
+   "rect": [
+    285.33,
+    338.33,
+    9.0,
+    21.33
+   ]
+  },
+  {
+   "name": "d4_paint",
+   "file": "d4_paint.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    689.33,
+    390.0,
+    154.67
+   ]
+  }
+ ],
+ "sky_keys": [
+  {
+   "hour": 0,
+   "sprites": [
+    {
+     "name": "sky@0/sky.0",
+     "file": "sky_at_0__sky_0.webp",
+     "blend": "multiply",
+     "rect": [
+      0.0,
+      0.0,
+      390.0,
+      357.0
+     ]
+    }
+   ]
+  },
+  {
+   "hour": 5,
+   "sprites": [
+    {
+     "name": "sky@5/sky.0",
+     "file": "sky_at_5__sky_0.webp",
+     "blend": "multiply",
+     "rect": [
+      0.0,
+      0.0,
+      390.0,
+      357.0
+     ]
+    }
+   ]
+  },
+  {
+   "hour": 6.5,
+   "sprites": [
+    {
+     "name": "sky@6.5/sky.0",
+     "file": "sky_at_6_5__sky_0.webp",
+     "blend": "multiply",
+     "rect": [
+      0.0,
+      0.0,
+      390.0,
+      357.0
+     ]
+    }
+   ]
+  },
+  {
+   "hour": 8.5,
+   "sprites": [
+    {
+     "name": "sky@8.5/sky.0",
+     "file": "sky_at_8_5__sky_0.webp",
+     "blend": "multiply",
+     "rect": [
+      0.0,
+      0.0,
+      390.0,
+      357.0
+     ]
+    }
+   ]
+  },
+  {
+   "hour": 12.5,
+   "sprites": [
+    {
+     "name": "sky@12.5/sky.0",
+     "file": "sky_at_12_5__sky_0.webp",
+     "blend": "multiply",
+     "rect": [
+      0.0,
+      0.0,
+      390.0,
+      357.0
+     ]
+    }
+   ]
+  },
+  {
+   "hour": 16.5,
+   "sprites": [
+    {
+     "name": "sky@16.5/sky.0",
+     "file": "sky_at_16_5__sky_0.webp",
+     "blend": "multiply",
+     "rect": [
+      0.0,
+      0.0,
+      390.0,
+      357.0
+     ]
+    }
+   ]
+  },
+  {
+   "hour": 18.2,
+   "sprites": [
+    {
+     "name": "sky@18.2/sky.0",
+     "file": "sky_at_18_2__sky_0.webp",
+     "blend": "multiply",
+     "rect": [
+      0.0,
+      0.0,
+      390.0,
+      357.0
+     ]
+    }
+   ]
+  },
+  {
+   "hour": 19.6,
+   "sprites": [
+    {
+     "name": "sky@19.6/sky.0",
+     "file": "sky_at_19_6__sky_0.webp",
+     "blend": "multiply",
+     "rect": [
+      0.0,
+      0.0,
+      390.0,
+      357.0
+     ]
+    }
+   ]
+  },
+  {
+   "hour": 21,
+   "sprites": [
+    {
+     "name": "sky@21/sky.0",
+     "file": "sky_at_21__sky_0.webp",
+     "blend": "multiply",
+     "rect": [
+      0.0,
+      0.0,
+      390.0,
+      357.0
+     ]
+    }
+   ]
+  }
+ ],
+ "sun_warm": [
+  {
+   "name": "warm/sun.0",
+   "file": "warm__sun_0.webp",
+   "blend": "screen",
+   "rect": [
+    0.0,
+    180.67,
+    125.33,
+    140.67
+   ],
+   "anim": "moonGlow 5s"
+  },
+  {
+   "name": "warm/sun.1",
+   "file": "warm__sun_1.webp",
+   "blend": "screen",
+   "rect": [
+    16.33,
+    212.33,
+    77.33,
+    77.33
+   ]
+  },
+  {
+   "name": "warm/sun.2",
+   "file": "warm__sun_2.webp",
+   "blend": "normal",
+   "rect": [
+    29.0,
+    225.0,
+    52.0,
+    51.33
+   ]
+  }
+ ],
+ "night": [
+  {
+   "name": "lantern_night.0",
+   "file": "lantern_night_0.webp",
+   "blend": "normal",
+   "rect": [
+    280.0,
+    336.33,
+    19.33,
+    24.33
+   ]
+  },
+  {
+   "name": "lantern_night.1",
+   "file": "lantern_night_1.webp",
+   "blend": "multiply",
+   "rect": [
+    280.0,
+    336.33,
+    19.33,
+    24.33
+   ]
+  },
+  {
+   "name": "lantern_night.2",
+   "file": "lantern_night_2.webp",
+   "blend": "normal",
+   "rect": [
+    278.67,
+    329.0,
+    22.67,
+    13.0
+   ]
+  },
+  {
+   "name": "lantern_night.3",
+   "file": "lantern_night_3.webp",
+   "blend": "multiply",
+   "rect": [
+    278.67,
+    329.0,
+    22.67,
+    13.0
+   ]
+  },
+  {
+   "name": "lantern_night.4",
+   "file": "lantern_night_4.webp",
+   "blend": "normal",
+   "rect": [
+    284.0,
+    324.67,
+    13.0,
+    31.33
+   ]
+  },
+  {
+   "name": "stars",
+   "file": "stars.webp",
+   "blend": "normal",
+   "rect": [
+    6.0,
+    7.67,
+    379.0,
+    273.33
+   ]
+  },
+  {
+   "name": "moon.0",
+   "file": "moon_0.webp",
+   "blend": "screen",
+   "rect": [
+    45.0,
+    39.0,
+    160.0,
+    160.0
+   ],
+   "anim": "moonGlow 6s"
+  },
+  {
+   "name": "moon.1",
+   "file": "moon_1.webp",
+   "blend": "normal",
+   "rect": [
+    97.0,
+    98.67,
+    49.0,
+    45.0
+   ]
+  },
+  {
+   "name": "ff0",
+   "file": "ff0.webp",
+   "blend": "screen",
+   "rect": [
+    333.33,
+    608.0,
+    12.0,
+    10.0
+   ]
+  },
+  {
+   "name": "ff1",
+   "file": "ff1.webp",
+   "blend": "screen",
+   "rect": [
+    122.33,
+    636.67,
+    13.0,
+    10.33
+   ]
+  },
+  {
+   "name": "ff2",
+   "file": "ff2.webp",
+   "blend": "screen",
+   "rect": [
+    69.0,
+    397.0,
+    6.67,
+    6.33
+   ]
+  },
+  {
+   "name": "ff3",
+   "file": "ff3.webp",
+   "blend": "screen",
+   "rect": [
+    67.67,
+    466.67,
+    9.0,
+    8.0
+   ]
+  },
+  {
+   "name": "ff4",
+   "file": "ff4.webp",
+   "blend": "screen",
+   "rect": [
+    315.33,
+    618.0,
+    11.33,
+    9.67
+   ]
+  },
+  {
+   "name": "ff5",
+   "file": "ff5.webp",
+   "blend": "screen",
+   "rect": [
+    41.67,
+    404.67,
+    6.33,
+    7.0
+   ]
+  },
+  {
+   "name": "ff6",
+   "file": "ff6.webp",
+   "blend": "screen",
+   "rect": [
+    354.33,
+    382.67,
+    7.0,
+    5.33
+   ]
+  },
+  {
+   "name": "ff7",
+   "file": "ff7.webp",
+   "blend": "screen",
+   "rect": [
+    44.33,
+    566.67,
+    11.33,
+    8.33
+   ]
+  },
+  {
+   "name": "ff8",
+   "file": "ff8.webp",
+   "blend": "screen",
+   "rect": [
+    188.67,
+    425.67,
+    7.67,
+    6.33
+   ]
+  },
+  {
+   "name": "ff9",
+   "file": "ff9.webp",
+   "blend": "screen",
+   "rect": [
+    344.67,
+    353.0,
+    5.67,
+    4.33
+   ]
+  },
+  {
+   "name": "ff10",
+   "file": "ff10.webp",
+   "blend": "screen",
+   "rect": [
+    207.0,
+    519.33,
+    9.0,
+    7.33
+   ]
+  },
+  {
+   "name": "ff11",
+   "file": "ff11.webp",
+   "blend": "screen",
+   "rect": [
+    166.0,
+    600.0,
+    11.0,
+    9.0
+   ]
+  },
+  {
+   "name": "ff12",
+   "file": "ff12.webp",
+   "blend": "screen",
+   "rect": [
+    309.0,
+    525.67,
+    10.33,
+    8.0
+   ]
+  },
+  {
+   "name": "ff13",
+   "file": "ff13.webp",
+   "blend": "screen",
+   "rect": [
+    89.67,
+    373.67,
+    6.0,
+    5.67
+   ]
+  },
+  {
+   "name": "ff14",
+   "file": "ff14.webp",
+   "blend": "screen",
+   "rect": [
+    151.0,
+    488.0,
+    9.0,
+    8.33
+   ]
+  },
+  {
+   "name": "ff15",
+   "file": "ff15.webp",
+   "blend": "screen",
+   "rect": [
+    277.67,
+    369.67,
+    6.67,
+    5.0
+   ]
+  },
+  {
+   "name": "ff16",
+   "file": "ff16.webp",
+   "blend": "screen",
+   "rect": [
+    208.67,
+    593.0,
+    11.33,
+    10.33
+   ]
+  },
+  {
+   "name": "ff17",
+   "file": "ff17.webp",
+   "blend": "screen",
+   "rect": [
+    353.0,
+    387.0,
+    6.67,
+    5.0
+   ]
+  }
+ ],
+ "tray_marks": [
+  {
+   "name": "mark0_painted.0",
+   "file": "mark0_painted_0.webp",
+   "blend": "normal",
+   "rect": [
+    98.0,
+    361.0,
+    29.67,
+    28.67
+   ]
+  },
+  {
+   "name": "mark0_painted.1",
+   "file": "mark0_painted_1.webp",
+   "blend": "multiply",
+   "rect": [
+    99.67,
+    362.67,
+    29.0,
+    26.0
+   ]
+  },
+  {
+   "name": "mark0_today.0",
+   "file": "mark0_today_0.webp",
+   "blend": "normal",
+   "rect": [
+    99.33,
+    361.67,
+    27.0,
+    27.67
+   ]
+  },
+  {
+   "name": "mark0_missed.0",
+   "file": "mark0_missed_0.webp",
+   "blend": "multiply",
+   "rect": [
+    96.67,
+    362.33,
+    30.0,
+    26.67
+   ]
+  },
+  {
+   "name": "mark0_future.0",
+   "file": "mark0_future_0.webp",
+   "blend": "normal",
+   "rect": [
+    99.67,
+    362.0,
+    26.0,
+    27.0
+   ]
+  },
+  {
+   "name": "mark1_painted.0",
+   "file": "mark1_painted_0.webp",
+   "blend": "normal",
+   "rect": [
+    133.67,
+    360.33,
+    25.33,
+    27.33
+   ]
+  },
+  {
+   "name": "mark1_painted.1",
+   "file": "mark1_painted_1.webp",
+   "blend": "multiply",
+   "rect": [
+    134.67,
+    361.0,
+    26.33,
+    26.67
+   ]
+  },
+  {
+   "name": "mark1_today.0",
+   "file": "mark1_today_0.webp",
+   "blend": "normal",
+   "rect": [
+    133.33,
+    360.67,
+    26.67,
+    27.67
+   ]
+  },
+  {
+   "name": "mark1_missed.0",
+   "file": "mark1_missed_0.webp",
+   "blend": "multiply",
+   "rect": [
+    131.67,
+    362.0,
+    29.33,
+    26.67
+   ]
+  },
+  {
+   "name": "mark1_future.0",
+   "file": "mark1_future_0.webp",
+   "blend": "normal",
+   "rect": [
+    134.0,
+    361.33,
+    25.67,
+    26.33
+   ]
+  },
+  {
+   "name": "mark2_painted.0",
+   "file": "mark2_painted_0.webp",
+   "blend": "normal",
+   "rect": [
+    165.0,
+    362.67,
+    30.33,
+    25.0
+   ]
+  },
+  {
+   "name": "mark2_painted.1",
+   "file": "mark2_painted_1.webp",
+   "blend": "multiply",
+   "rect": [
+    167.0,
+    363.0,
+    29.0,
+    24.67
+   ]
+  },
+  {
+   "name": "mark2_today.0",
+   "file": "mark2_today_0.webp",
+   "blend": "normal",
+   "rect": [
+    166.33,
+    360.0,
+    26.67,
+    29.33
+   ]
+  },
+  {
+   "name": "mark2_missed.0",
+   "file": "mark2_missed_0.webp",
+   "blend": "multiply",
+   "rect": [
+    166.67,
+    361.0,
+    27.67,
+    25.0
+   ]
+  },
+  {
+   "name": "mark2_future.0",
+   "file": "mark2_future_0.webp",
+   "blend": "normal",
+   "rect": [
+    166.67,
+    360.33,
+    25.67,
+    28.33
+   ]
+  },
+  {
+   "name": "mark3_painted.0",
+   "file": "mark3_painted_0.webp",
+   "blend": "normal",
+   "rect": [
+    195.0,
+    360.67,
+    32.67,
+    26.0
+   ]
+  },
+  {
+   "name": "mark3_painted.1",
+   "file": "mark3_painted_1.webp",
+   "blend": "multiply",
+   "rect": [
+    197.0,
+    361.33,
+    31.33,
+    25.0
+   ]
+  },
+  {
+   "name": "mark3_today.0",
+   "file": "mark3_today_0.webp",
+   "blend": "normal",
+   "rect": [
+    198.67,
+    360.0,
+    26.33,
+    27.0
+   ]
+  },
+  {
+   "name": "mark3_missed.0",
+   "file": "mark3_missed_0.webp",
+   "blend": "multiply",
+   "rect": [
+    197.67,
+    361.33,
+    28.67,
+    25.33
+   ]
+  },
+  {
+   "name": "mark3_future.0",
+   "file": "mark3_future_0.webp",
+   "blend": "normal",
+   "rect": [
+    199.33,
+    360.33,
+    25.0,
+    26.33
+   ]
+  },
+  {
+   "name": "mark4_painted.0",
+   "file": "mark4_painted_0.webp",
+   "blend": "normal",
+   "rect": [
+    229.0,
+    359.33,
+    26.33,
+    26.0
+   ]
+  },
+  {
+   "name": "mark4_painted.1",
+   "file": "mark4_painted_1.webp",
+   "blend": "multiply",
+   "rect": [
+    229.67,
+    361.0,
+    27.0,
+    25.0
+   ]
+  },
+  {
+   "name": "mark4_today.0",
+   "file": "mark4_today_0.webp",
+   "blend": "normal",
+   "rect": [
+    230.0,
+    360.0,
+    25.67,
+    27.0
+   ]
+  },
+  {
+   "name": "mark4_missed.0",
+   "file": "mark4_missed_0.webp",
+   "blend": "multiply",
+   "rect": [
+    230.67,
+    362.33,
+    23.0,
+    24.0
+   ]
+  },
+  {
+   "name": "mark4_future.0",
+   "file": "mark4_future_0.webp",
+   "blend": "normal",
+   "rect": [
+    230.33,
+    360.67,
+    25.0,
+    25.67
+   ]
+  },
+  {
+   "name": "mark5_painted.0",
+   "file": "mark5_painted_0.webp",
+   "blend": "normal",
+   "rect": [
+    259.33,
+    361.33,
+    30.33,
+    21.33
+   ]
+  },
+  {
+   "name": "mark5_painted.1",
+   "file": "mark5_painted_1.webp",
+   "blend": "multiply",
+   "rect": [
+    260.33,
+    362.0,
+    30.0,
+    22.67
+   ]
+  },
+  {
+   "name": "mark5_today.0",
+   "file": "mark5_today_0.webp",
+   "blend": "normal",
+   "rect": [
+    261.0,
+    359.33,
+    25.67,
+    26.33
+   ]
+  },
+  {
+   "name": "mark5_missed.0",
+   "file": "mark5_missed_0.webp",
+   "blend": "multiply",
+   "rect": [
+    260.33,
+    360.33,
+    26.33,
+    25.0
+   ]
+  },
+  {
+   "name": "mark5_future.0",
+   "file": "mark5_future_0.webp",
+   "blend": "normal",
+   "rect": [
+    261.33,
+    359.67,
+    24.67,
+    25.67
+   ]
+  },
+  {
+   "name": "mark6_painted.0",
+   "file": "mark6_painted_0.webp",
+   "blend": "normal",
+   "rect": [
+    289.0,
+    361.0,
+    28.0,
+    21.33
+   ]
+  },
+  {
+   "name": "mark6_painted.1",
+   "file": "mark6_painted_1.webp",
+   "blend": "multiply",
+   "rect": [
+    290.67,
+    361.67,
+    27.0,
+    22.0
+   ]
+  },
+  {
+   "name": "mark6_today.0",
+   "file": "mark6_today_0.webp",
+   "blend": "normal",
+   "rect": [
+    289.67,
+    357.33,
+    25.67,
+    28.33
+   ]
+  },
+  {
+   "name": "mark6_missed.0",
+   "file": "mark6_missed_0.webp",
+   "blend": "multiply",
+   "rect": [
+    289.67,
+    359.33,
+    27.33,
+    24.67
+   ]
+  },
+  {
+   "name": "mark6_future.0",
+   "file": "mark6_future_0.webp",
+   "blend": "normal",
+   "rect": [
+    290.33,
+    358.0,
+    24.67,
+    27.0
+   ]
+  }
+ ],
+ "tabs": [
+  {
+   "name": "tab_blob_atelier",
+   "file": "tab_blob_atelier.webp",
+   "blend": "multiply",
+   "rect": [
+    35.67,
+    775.67,
+    64.33,
+    43.67
+   ]
+  },
+  {
+   "name": "tab_blob_chroma",
+   "file": "tab_blob_chroma.webp",
+   "blend": "multiply",
+   "rect": [
+    164.67,
+    771.67,
+    64.0,
+    46.33
+   ]
+  },
+  {
+   "name": "tab_blob_gallery",
+   "file": "tab_blob_gallery.webp",
+   "blend": "multiply",
+   "rect": [
+    293.67,
+    775.67,
+    64.33,
+    43.67
+   ]
+  },
+  {
+   "name": "tab_icon_atelier",
+   "file": "tab_icon_atelier.webp",
+   "blend": "normal",
+   "rect": [
+    57.0,
+    775.33,
+    18.0,
+    22.67
+   ]
+  },
+  {
+   "name": "tab_icon_chroma",
+   "file": "tab_icon_chroma.webp",
+   "blend": "normal",
+   "rect": [
+    185.0,
+    777.67,
+    20.0,
+    19.33
+   ]
+  },
+  {
+   "name": "tab_icon_gallery",
+   "file": "tab_icon_gallery.webp",
+   "blend": "normal",
+   "rect": [
+    314.0,
+    777.0,
+    20.0,
+    20.33
+   ]
+  }
+ ],
+ "buttons": [
+  {
+   "name": "learn_wash",
+   "file": "learn_wash.webp",
+   "blend": "multiply",
+   "rect": [
+    253.33,
+    668.33,
+    113.33,
+    53.33
+   ]
+  },
+  {
+   "name": "speaker_wash",
+   "file": "speaker_wash.webp",
+   "blend": "multiply",
+   "rect": [
+    121.33,
+    720.67,
+    33.33,
+    29.0
+   ]
+  },
+  {
+   "name": "icon_book",
+   "file": "icon_book.webp",
+   "blend": "normal",
+   "rect": [
+    41.33,
+    501.67,
+    15.33,
+    15.33
+   ]
+  },
+  {
+   "name": "icon_speaker",
+   "file": "icon_speaker.webp",
+   "blend": "normal",
+   "rect": [
+    201.0,
+    502.0,
+    14.67,
+    12.33
+   ]
+  }
+ ],
+ "flood": [
+  {
+   "name": "flood0",
+   "file": "flood0.webp",
+   "blend": "normal",
+   "rect": [
+    0.0,
+    228.67,
+    390.0,
+    410.0
+   ]
+  },
+  {
+   "name": "flood1",
+   "file": "flood1.webp",
+   "blend": "normal",
+   "rect": [
+    21.0,
+    198.0,
+    361.67,
+    399.0
+   ]
+  },
+  {
+   "name": "flood2",
+   "file": "flood2.webp",
+   "blend": "normal",
+   "rect": [
+    73.33,
+    251.67,
+    266.67,
+    300.33
+   ]
+  }
+ ],
+ "word_stroke": [
+  {
+   "name": "word_stroke",
+   "file": "word_stroke.webp",
+   "blend": "multiply",
+   "rect": [
+    9.33,
+    678.0,
+    206.67,
+    40.0
+   ]
+  }
+ ]
+}

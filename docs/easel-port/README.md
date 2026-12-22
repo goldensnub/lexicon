@@ -1,3 +1,5 @@
+> **Read [PARITY.md](PARITY.md) first.** The phase-0 export below was too flat (five still backdrops); the parity pass replaces it with every layer of the scene, its motion and the real inner screens.
+
 # Easel revamp: porting the aquarelle Atelier to Flutter
 
 This folder is the Flutter port's source of truth for the **Easel** design (the aquarelle home screen, Pip, and the daily letter). It was produced from the design prototype, so nothing here needs to be eyeballed: the art is exported from the prototype's own drawing code, and every motion is sampled from the exact curves the prototype plays.

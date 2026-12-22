@@ -1,0 +1,1831 @@
+{
+ "chroma": [
+  {
+   "name": "backdrop",
+   "file": "chroma/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "Open preceptory",
+   "file": "chroma/piece00.webp",
+   "rect": [
+    31.0,
+    199.33,
+    151.0,
+    110.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece01",
+   "label": "Open trisk\u00e8le",
+   "file": "chroma/piece01.webp",
+   "rect": [
+    211.0,
+    199.33,
+    151.0,
+    110.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece02",
+   "label": "Open espial",
+   "file": "chroma/piece02.webp",
+   "rect": [
+    31.0,
+    321.33,
+    151.0,
+    110.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece03",
+   "label": "Open squamulose",
+   "file": "chroma/piece03.webp",
+   "rect": [
+    211.0,
+    321.33,
+    151.0,
+    110.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece04",
+   "label": "Open hegira",
+   "file": "chroma/piece04.webp",
+   "rect": [
+    31.0,
+    443.33,
+    151.0,
+    110.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece05",
+   "label": "Open broussin",
+   "file": "chroma/piece05.webp",
+   "rect": [
+    211.0,
+    443.33,
+    151.0,
+    110.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece06",
+   "label": "Open brocket",
+   "file": "chroma/piece06.webp",
+   "rect": [
+    31.0,
+    565.33,
+    151.0,
+    110.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece07",
+   "label": "Open periphrase",
+   "file": "chroma/piece07.webp",
+   "rect": [
+    211.0,
+    565.33,
+    151.0,
+    110.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece08",
+   "label": "Open \u00e9ph\u00e9bie",
+   "file": "chroma/piece08.webp",
+   "rect": [
+    31.0,
+    687.33,
+    151.0,
+    61.67
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece09",
+   "label": "Open embrown",
+   "file": "chroma/piece09.webp",
+   "rect": [
+    211.0,
+    687.33,
+    151.0,
+    61.67
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece14",
+   "label": "Chroma",
+   "file": "chroma/piece14.webp",
+   "rect": [
+    164.67,
+    771.67,
+    64.0,
+    46.33
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "chroma_night": [
+  {
+   "name": "backdrop",
+   "file": "chroma_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "Open preceptory",
+   "file": "chroma_night/piece00.webp",
+   "rect": [
+    31.0,
+    199.33,
+    151.0,
+    110.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Open trisk\u00e8le",
+   "file": "chroma_night/piece01.webp",
+   "rect": [
+    211.0,
+    199.33,
+    151.0,
+    110.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece02",
+   "label": "Open espial",
+   "file": "chroma_night/piece02.webp",
+   "rect": [
+    31.0,
+    321.33,
+    151.0,
+    110.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece03",
+   "label": "Open squamulose",
+   "file": "chroma_night/piece03.webp",
+   "rect": [
+    211.0,
+    321.33,
+    151.0,
+    110.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece04",
+   "label": "Open hegira",
+   "file": "chroma_night/piece04.webp",
+   "rect": [
+    31.0,
+    443.33,
+    151.0,
+    110.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece05",
+   "label": "Open broussin",
+   "file": "chroma_night/piece05.webp",
+   "rect": [
+    211.0,
+    443.33,
+    151.0,
+    110.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece06",
+   "label": "Open brocket",
+   "file": "chroma_night/piece06.webp",
+   "rect": [
+    31.0,
+    565.33,
+    151.0,
+    110.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece07",
+   "label": "Open periphrase",
+   "file": "chroma_night/piece07.webp",
+   "rect": [
+    211.0,
+    565.33,
+    151.0,
+    110.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece08",
+   "label": "Open \u00e9ph\u00e9bie",
+   "file": "chroma_night/piece08.webp",
+   "rect": [
+    31.0,
+    687.33,
+    151.0,
+    61.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece09",
+   "label": "Open embrown",
+   "file": "chroma_night/piece09.webp",
+   "rect": [
+    211.0,
+    687.33,
+    151.0,
+    61.67
+   ],
+   "blend": "normal"
+  }
+ ],
+ "gallery": [
+  {
+   "name": "backdrop",
+   "file": "gallery/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "Gallery",
+   "file": "gallery/piece00.webp",
+   "rect": [
+    293.67,
+    775.67,
+    64.33,
+    43.67
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "gallery_night": [
+  {
+   "name": "backdrop",
+   "file": "gallery_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  }
+ ],
+ "onboard": [
+  {
+   "name": "backdrop",
+   "file": "onboard/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "Words, in full colour. One rare word a d",
+   "file": "onboard/piece00.webp",
+   "rect": [
+    0.0,
+    0.0,
+    390.0,
+    229.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece01",
+   "label": "Words, in full colour. One rare word a d",
+   "file": "onboard/piece01.webp",
+   "rect": [
+    0.0,
+    747.33,
+    390.0,
+    96.67
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece02",
+   "label": "",
+   "file": "onboard/piece02.webp",
+   "rect": [
+    0.0,
+    0.0,
+    390.0,
+    844.0
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece03",
+   "label": "",
+   "file": "onboard/piece03.webp",
+   "rect": [
+    158.33,
+    132.0,
+    52.33,
+    413.67
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece04",
+   "label": "",
+   "file": "onboard/piece04.webp",
+   "rect": [
+    88.67,
+    163.0,
+    236.67,
+    486.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece05",
+   "label": "",
+   "file": "onboard/piece05.webp",
+   "rect": [
+    0.0,
+    691.67,
+    390.0,
+    152.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece06",
+   "label": "Words, in full colour. One rare word a d",
+   "file": "onboard/piece06.webp",
+   "rect": [
+    164.67,
+    66.33,
+    65.33,
+    72.0
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece07",
+   "label": "Next",
+   "file": "onboard/piece07.webp",
+   "rect": [
+    53.67,
+    730.0,
+    279.67,
+    58.33
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "painting": [
+  {
+   "name": "backdrop",
+   "file": "painting/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "Mon",
+   "file": "painting/piece00.webp",
+   "rect": [
+    28.0,
+    403.0,
+    36.67,
+    33.0
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece01",
+   "label": "Tue",
+   "file": "painting/piece01.webp",
+   "rect": [
+    79.67,
+    405.67,
+    30.67,
+    30.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece02",
+   "label": "Wed",
+   "file": "painting/piece02.webp",
+   "rect": [
+    128.0,
+    403.0,
+    36.67,
+    33.0
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece03",
+   "label": "Thu",
+   "file": "painting/piece03.webp",
+   "rect": [
+    178.0,
+    403.0,
+    36.67,
+    33.0
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece04",
+   "label": "Fri",
+   "file": "painting/piece04.webp",
+   "rect": [
+    230.67,
+    406.67,
+    28.67,
+    28.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece05",
+   "label": "Sat",
+   "file": "painting/piece05.webp",
+   "rect": [
+    280.67,
+    406.67,
+    28.67,
+    28.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece06",
+   "label": "Sun",
+   "file": "painting/piece06.webp",
+   "rect": [
+    330.67,
+    406.67,
+    28.67,
+    28.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece07",
+   "label": "? Unsigned until Sunday.",
+   "file": "painting/piece07.webp",
+   "rect": [
+    29.67,
+    602.33,
+    40.67,
+    40.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece08",
+   "label": "Replay the week",
+   "file": "painting/piece08.webp",
+   "rect": [
+    25.0,
+    754.0,
+    51.33,
+    41.33
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "painting_night": [
+  {
+   "name": "backdrop",
+   "file": "painting_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "",
+   "file": "painting_night/piece00.webp",
+   "rect": [
+    0.0,
+    38.0,
+    390.0,
+    389.33
+   ],
+   "blend": "screen"
+  },
+  {
+   "name": "piece01",
+   "label": "",
+   "file": "painting_night/piece01.webp",
+   "rect": [
+    4.0,
+    99.0,
+    384.0,
+    274.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece02",
+   "label": "This week",
+   "file": "painting_night/piece02.webp",
+   "rect": [
+    24.0,
+    398.0,
+    324.67,
+    58.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece03",
+   "label": "? Unsigned until Sunday.",
+   "file": "painting_night/piece03.webp",
+   "rect": [
+    29.67,
+    602.33,
+    40.67,
+    40.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece04",
+   "label": "Replay the week",
+   "file": "painting_night/piece04.webp",
+   "rect": [
+    29.0,
+    755.33,
+    42.67,
+    40.67
+   ],
+   "blend": "normal"
+  }
+ ],
+ "quiz0": [
+  {
+   "name": "backdrop",
+   "file": "quiz0/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "? Who painted it? Three rounds on last w",
+   "file": "quiz0/piece00.webp",
+   "rect": [
+    279.67,
+    405.33,
+    77.33,
+    69.0
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece01",
+   "label": "Begin",
+   "file": "quiz0/piece01.webp",
+   "rect": [
+    42.33,
+    734.67,
+    290.67,
+    70.33
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "quiz0_night": [
+  {
+   "name": "backdrop",
+   "file": "quiz0_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "? Who painted it? Three rounds on last w",
+   "file": "quiz0_night/piece00.webp",
+   "rect": [
+    279.67,
+    405.33,
+    77.33,
+    69.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Begin",
+   "file": "quiz0_night/piece01.webp",
+   "rect": [
+    0.0,
+    707.0,
+    377.0,
+    135.67
+   ],
+   "blend": "normal"
+  }
+ ],
+ "quiz1": [
+  {
+   "name": "backdrop",
+   "file": "quiz1/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  }
+ ],
+ "quiz1_night": [
+  {
+   "name": "backdrop",
+   "file": "quiz1_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  }
+ ],
+ "quiz2": [
+  {
+   "name": "backdrop",
+   "file": "quiz2/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "pullulate",
+   "file": "quiz2/piece00.webp",
+   "rect": [
+    22.33,
+    122.33,
+    127.67,
+    73.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece01",
+   "label": "evitable",
+   "file": "quiz2/piece01.webp",
+   "rect": [
+    22.0,
+    230.0,
+    128.33,
+    74.0
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece02",
+   "label": "embrown",
+   "file": "quiz2/piece02.webp",
+   "rect": [
+    22.0,
+    338.0,
+    128.33,
+    74.0
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece03",
+   "label": "tetrarchy",
+   "file": "quiz2/piece03.webp",
+   "rect": [
+    22.33,
+    446.33,
+    127.67,
+    73.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece04",
+   "label": "brocket",
+   "file": "quiz2/piece04.webp",
+   "rect": [
+    22.0,
+    554.0,
+    128.33,
+    74.0
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "quiz2_night": [
+  {
+   "name": "backdrop",
+   "file": "quiz2_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "pullulate",
+   "file": "quiz2_night/piece00.webp",
+   "rect": [
+    22.33,
+    122.33,
+    127.67,
+    73.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "evitable",
+   "file": "quiz2_night/piece01.webp",
+   "rect": [
+    22.0,
+    230.0,
+    128.33,
+    74.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece02",
+   "label": "embrown",
+   "file": "quiz2_night/piece02.webp",
+   "rect": [
+    22.0,
+    338.0,
+    128.33,
+    74.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece03",
+   "label": "tetrarchy",
+   "file": "quiz2_night/piece03.webp",
+   "rect": [
+    22.33,
+    446.33,
+    127.67,
+    73.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece04",
+   "label": "brocket",
+   "file": "quiz2_night/piece04.webp",
+   "rect": [
+    22.0,
+    554.0,
+    128.33,
+    74.0
+   ],
+   "blend": "normal"
+  }
+ ],
+ "quiz3": [
+  {
+   "name": "backdrop",
+   "file": "quiz3/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "",
+   "file": "quiz3/piece00.webp",
+   "rect": [
+    32.33,
+    462.33,
+    325.0,
+    41.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Sign the painting",
+   "file": "quiz3/piece01.webp",
+   "rect": [
+    42.33,
+    734.67,
+    290.67,
+    70.33
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "quiz3_night": [
+  {
+   "name": "backdrop",
+   "file": "quiz3_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "",
+   "file": "quiz3_night/piece00.webp",
+   "rect": [
+    32.33,
+    462.33,
+    325.0,
+    41.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Sign the painting",
+   "file": "quiz3_night/piece01.webp",
+   "rect": [
+    0.0,
+    707.0,
+    377.0,
+    135.67
+   ],
+   "blend": "normal"
+  }
+ ],
+ "quiz4": [
+  {
+   "name": "backdrop",
+   "file": "quiz4/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "SignedPaul C\u00e9zanne Pistachio Tree at Ch\u00e2",
+   "file": "quiz4/piece00.webp",
+   "rect": [
+    127.67,
+    435.67,
+    190.67,
+    32.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Hang it in the gallery",
+   "file": "quiz4/piece01.webp",
+   "rect": [
+    42.33,
+    738.67,
+    290.67,
+    70.33
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "quiz4_night": [
+  {
+   "name": "backdrop",
+   "file": "quiz4_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "SignedPaul C\u00e9zanne Pistachio Tree at Ch\u00e2",
+   "file": "quiz4_night/piece00.webp",
+   "rect": [
+    127.67,
+    435.67,
+    190.67,
+    32.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Hang it in the gallery",
+   "file": "quiz4_night/piece01.webp",
+   "rect": [
+    0.0,
+    711.0,
+    377.0,
+    133.0
+   ],
+   "blend": "normal"
+  }
+ ],
+ "settings": [
+  {
+   "name": "backdrop",
+   "file": "settings/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "English",
+   "file": "settings/piece00.webp",
+   "rect": [
+    32.0,
+    170.0,
+    141.33,
+    72.67
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece01",
+   "label": "Fran\u00e7ais",
+   "file": "settings/piece01.webp",
+   "rect": [
+    194.0,
+    170.0,
+    141.33,
+    72.67
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece02",
+   "label": "Daily reminder",
+   "file": "settings/piece02.webp",
+   "rect": [
+    306.0,
+    282.33,
+    58.0,
+    27.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece03",
+   "label": "Daily reminder",
+   "file": "settings/piece03.webp",
+   "rect": [
+    330.67,
+    278.67,
+    30.0,
+    29.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece04",
+   "label": "Brush sounds",
+   "file": "settings/piece04.webp",
+   "rect": [
+    306.0,
+    343.33,
+    58.0,
+    27.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece05",
+   "label": "Brush sounds",
+   "file": "settings/piece05.webp",
+   "rect": [
+    330.67,
+    339.67,
+    30.0,
+    29.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece06",
+   "label": "Moving paint",
+   "file": "settings/piece06.webp",
+   "rect": [
+    306.0,
+    404.33,
+    58.0,
+    27.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece07",
+   "label": "Moving paint",
+   "file": "settings/piece07.webp",
+   "rect": [
+    330.67,
+    400.67,
+    30.0,
+    29.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece08",
+   "label": "Follow the sun",
+   "file": "settings/piece08.webp",
+   "rect": [
+    306.0,
+    465.33,
+    58.0,
+    27.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece09",
+   "label": "Follow the sun",
+   "file": "settings/piece09.webp",
+   "rect": [
+    330.67,
+    461.67,
+    30.0,
+    29.33
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "settings_night": [
+  {
+   "name": "backdrop",
+   "file": "settings_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "English",
+   "file": "settings_night/piece00.webp",
+   "rect": [
+    32.0,
+    170.0,
+    141.33,
+    72.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Fran\u00e7ais",
+   "file": "settings_night/piece01.webp",
+   "rect": [
+    194.0,
+    170.0,
+    141.33,
+    72.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece02",
+   "label": "Daily reminder",
+   "file": "settings_night/piece02.webp",
+   "rect": [
+    306.0,
+    282.33,
+    58.0,
+    27.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece03",
+   "label": "Daily reminder",
+   "file": "settings_night/piece03.webp",
+   "rect": [
+    330.67,
+    278.67,
+    30.0,
+    29.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece04",
+   "label": "Brush sounds",
+   "file": "settings_night/piece04.webp",
+   "rect": [
+    306.0,
+    343.33,
+    58.0,
+    27.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece05",
+   "label": "Brush sounds",
+   "file": "settings_night/piece05.webp",
+   "rect": [
+    330.67,
+    339.67,
+    30.0,
+    29.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece06",
+   "label": "Moving paint",
+   "file": "settings_night/piece06.webp",
+   "rect": [
+    306.0,
+    404.33,
+    58.0,
+    27.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece07",
+   "label": "Moving paint",
+   "file": "settings_night/piece07.webp",
+   "rect": [
+    330.67,
+    400.67,
+    30.0,
+    29.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece08",
+   "label": "Follow the sun",
+   "file": "settings_night/piece08.webp",
+   "rect": [
+    306.0,
+    465.33,
+    58.0,
+    27.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece09",
+   "label": "Follow the sun",
+   "file": "settings_night/piece09.webp",
+   "rect": [
+    330.67,
+    461.67,
+    30.0,
+    29.33
+   ],
+   "blend": "normal"
+  }
+ ],
+ "sit0": [
+  {
+   "name": "backdrop",
+   "file": "sit0/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  }
+ ],
+ "sit0_night": [
+  {
+   "name": "backdrop",
+   "file": "sit0_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  }
+ ],
+ "sit1": [
+  {
+   "name": "backdrop",
+   "file": "sit1/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "commandery",
+   "file": "sit1/piece00.webp",
+   "rect": [
+    24.0,
+    223.67,
+    164.33,
+    120.67
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece01",
+   "label": "priory",
+   "file": "sit1/piece01.webp",
+   "rect": [
+    206.0,
+    223.67,
+    164.33,
+    120.67
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece02",
+   "label": "precept",
+   "file": "sit1/piece02.webp",
+   "rect": [
+    24.0,
+    367.67,
+    164.33,
+    120.67
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece03",
+   "label": "chapter house",
+   "file": "sit1/piece03.webp",
+   "rect": [
+    206.0,
+    367.67,
+    164.33,
+    120.67
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "sit1_night": [
+  {
+   "name": "backdrop",
+   "file": "sit1_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "commandery",
+   "file": "sit1_night/piece00.webp",
+   "rect": [
+    24.0,
+    223.67,
+    164.33,
+    120.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "priory",
+   "file": "sit1_night/piece01.webp",
+   "rect": [
+    206.0,
+    223.67,
+    164.33,
+    120.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece02",
+   "label": "precept",
+   "file": "sit1_night/piece02.webp",
+   "rect": [
+    24.0,
+    367.67,
+    164.33,
+    120.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece03",
+   "label": "chapter house",
+   "file": "sit1_night/piece03.webp",
+   "rect": [
+    206.0,
+    367.67,
+    164.33,
+    120.67
+   ],
+   "blend": "normal"
+  }
+ ],
+ "sit2": [
+  {
+   "name": "backdrop",
+   "file": "sit2/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "",
+   "file": "sit2/piece00.webp",
+   "rect": [
+    32.33,
+    266.33,
+    325.0,
+    74.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Paint today",
+   "file": "sit2/piece01.webp",
+   "rect": [
+    42.33,
+    734.67,
+    290.67,
+    70.33
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "sit2_night": [
+  {
+   "name": "backdrop",
+   "file": "sit2_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "",
+   "file": "sit2_night/piece00.webp",
+   "rect": [
+    32.33,
+    266.33,
+    325.0,
+    74.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Paint today",
+   "file": "sit2_night/piece01.webp",
+   "rect": [
+    0.0,
+    707.0,
+    377.0,
+    135.67
+   ],
+   "blend": "normal"
+  }
+ ],
+ "sit3": [
+  {
+   "name": "backdrop",
+   "file": "sit3/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "",
+   "file": "sit3/piece00.webp",
+   "rect": [
+    11.0,
+    149.0,
+    368.0,
+    258.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Thursday is painted M T W T F S S Back t",
+   "file": "sit3/piece01.webp",
+   "rect": [
+    226.33,
+    85.67,
+    152.67,
+    321.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece02",
+   "label": "Mon",
+   "file": "sit3/piece02.webp",
+   "rect": [
+    72.33,
+    149.33,
+    306.67,
+    435.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece03",
+   "label": "Tue",
+   "file": "sit3/piece03.webp",
+   "rect": [
+    109.67,
+    149.33,
+    269.33,
+    436.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece04",
+   "label": "Wed",
+   "file": "sit3/piece04.webp",
+   "rect": [
+    144.33,
+    149.33,
+    234.67,
+    435.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece05",
+   "label": "Thu",
+   "file": "sit3/piece05.webp",
+   "rect": [
+    180.33,
+    149.33,
+    198.67,
+    435.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece06",
+   "label": "Fri",
+   "file": "sit3/piece06.webp",
+   "rect": [
+    218.67,
+    149.33,
+    160.33,
+    435.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece07",
+   "label": "Sat",
+   "file": "sit3/piece07.webp",
+   "rect": [
+    226.33,
+    149.33,
+    152.67,
+    435.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece08",
+   "label": "Sun",
+   "file": "sit3/piece08.webp",
+   "rect": [
+    226.33,
+    149.33,
+    152.67,
+    435.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece09",
+   "label": "Back to the atelier",
+   "file": "sit3/piece09.webp",
+   "rect": [
+    42.33,
+    149.33,
+    336.67,
+    607.67
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "sit3_night": [
+  {
+   "name": "backdrop",
+   "file": "sit3_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "",
+   "file": "sit3_night/piece00.webp",
+   "rect": [
+    11.0,
+    149.0,
+    368.0,
+    258.0
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "",
+   "file": "sit3_night/piece01.webp",
+   "rect": [
+    58.33,
+    149.33,
+    320.67,
+    257.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece02",
+   "label": "Thursday is painted MTWTFSS Back to the ",
+   "file": "sit3_night/piece02.webp",
+   "rect": [
+    226.33,
+    85.67,
+    152.67,
+    321.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece03",
+   "label": "This week",
+   "file": "sit3_night/piece03.webp",
+   "rect": [
+    28.0,
+    149.33,
+    351.0,
+    454.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece04",
+   "label": "Back to the atelier",
+   "file": "sit3_night/piece04.webp",
+   "rect": [
+    0.0,
+    149.33,
+    379.0,
+    645.33
+   ],
+   "blend": "normal"
+  }
+ ],
+ "word": [
+  {
+   "name": "backdrop",
+   "file": "word/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "The word. Swipe sideways for senses, up ",
+   "file": "word/piece00.webp",
+   "rect": [
+    24.0,
+    100.0,
+    350.33,
+    231.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece01",
+   "label": "Practise",
+   "file": "word/piece01.webp",
+   "rect": [
+    42.33,
+    682.67,
+    290.67,
+    70.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece03",
+   "label": "Save to my Chroma",
+   "file": "word/piece03.webp",
+   "rect": [
+    250.0,
+    761.0,
+    48.67,
+    47.33
+   ],
+   "blend": "multiply"
+  },
+  {
+   "name": "piece04",
+   "label": "I know this one",
+   "file": "word/piece04.webp",
+   "rect": [
+    311.0,
+    764.0,
+    51.33,
+    41.33
+   ],
+   "blend": "multiply"
+  }
+ ],
+ "word_night": [
+  {
+   "name": "backdrop",
+   "file": "word_night/backdrop.webp",
+   "rect": [
+    0,
+    0,
+    390,
+    844
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece00",
+   "label": "The word. Swipe sideways for senses, up ",
+   "file": "word_night/piece00.webp",
+   "rect": [
+    24.0,
+    100.0,
+    350.33,
+    231.33
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece01",
+   "label": "Practise",
+   "file": "word_night/piece01.webp",
+   "rect": [
+    0.0,
+    655.0,
+    377.0,
+    135.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece03",
+   "label": "Save to my Chroma",
+   "file": "word_night/piece03.webp",
+   "rect": [
+    252.33,
+    763.67,
+    41.33,
+    43.67
+   ],
+   "blend": "normal"
+  },
+  {
+   "name": "piece04",
+   "label": "I know this one",
+   "file": "word_night/piece04.webp",
+   "rect": [
+    315.0,
+    765.33,
+    42.67,
+    40.67
+   ],
+   "blend": "normal"
+  }
+ ]
+}

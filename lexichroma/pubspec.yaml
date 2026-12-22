@@ -81,6 +81,38 @@ flutter:
     - assets/easel/paper/
     - assets/easel/scene/
     - assets/easel/motion/
+    - assets/easel/
+    - assets/easel/layers/
+    - assets/easel/inner/
+    - assets/easel/inner/chroma/
+    - assets/easel/inner/chroma_night/
+    - assets/easel/inner/gallery/
+    - assets/easel/inner/gallery_night/
+    - assets/easel/inner/onboard/
+    - assets/easel/inner/painting/
+    - assets/easel/inner/painting_night/
+    - assets/easel/inner/quiz0/
+    - assets/easel/inner/quiz0_night/
+    - assets/easel/inner/quiz1/
+    - assets/easel/inner/quiz1_night/
+    - assets/easel/inner/quiz2/
+    - assets/easel/inner/quiz2_night/
+    - assets/easel/inner/quiz3/
+    - assets/easel/inner/quiz3_night/
+    - assets/easel/inner/quiz4/
+    - assets/easel/inner/quiz4_night/
+    - assets/easel/inner/settings/
+    - assets/easel/inner/settings_night/
+    - assets/easel/inner/sit0/
+    - assets/easel/inner/sit0_night/
+    - assets/easel/inner/sit1/
+    - assets/easel/inner/sit1_night/
+    - assets/easel/inner/sit2/
+    - assets/easel/inner/sit2_night/
+    - assets/easel/inner/sit3/
+    - assets/easel/inner/sit3_night/
+    - assets/easel/inner/word/
+    - assets/easel/inner/word_night/
 
   shaders:
     - shaders/watercolor_reveal.frag
