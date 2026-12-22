@@ -7,7 +7,7 @@ import 'package:lexichroma/app/providers.dart';
 import 'package:lexichroma/app/router.dart';
 import 'package:lexichroma/core/local_db.dart';
 import 'package:lexichroma/features/atelier/application/hub_stats.dart';
-import 'package:lexichroma/features/atelier/presentation/atelier_screen.dart';
+import 'package:lexichroma/features/easel/presentation/easel_home.dart';
 import 'package:lexichroma/features/painting/application/gallery.dart';
 import 'package:lexichroma/features/practice/application/practice_providers.dart';
 import 'package:lexichroma/features/practice/data/practice_repository.dart';
@@ -48,8 +48,8 @@ void main() {
       overrides: [localDbProvider.overrideWithValue(db)],
       child: const LexichromaApp(),
     ));
-    await pumpUntil(tester, find.byType(AtelierScreen));
-    final container = ProviderScope.containerOf(tester.element(find.byType(AtelierScreen)));
+    await pumpUntil(tester, find.byType(EaselHome));
+    final container = ProviderScope.containerOf(tester.element(find.byType(EaselHome)));
 
     // Today → Practise.
     container.read(routerProvider).push('/today');

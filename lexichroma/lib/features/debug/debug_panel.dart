@@ -9,6 +9,7 @@ import '../../app/providers.dart';
 import '../../app/theme.dart';
 import '../atelier/application/hub_stats.dart';
 import '../collection/application/collection_controller.dart';
+import '../easel/application/sky.dart';
 import '../painting/application/painting_providers.dart';
 import '../practice/application/practice_providers.dart';
 import '../practice/data/practice_repository.dart';
@@ -29,6 +30,7 @@ class DebugPanel extends ConsumerWidget {
     final today = ref.read(todayProvider.notifier);
     final offset = today.debugOffsetDays;
     final langs = ref.watch(settingsProvider).value?.languages ?? const {WordLang.en};
+    ref.watch(skyProvider); // rebuild when the light is pinned
 
     return Container(
       margin: const EdgeInsets.only(top: 32),
@@ -80,6 +82,28 @@ class DebugPanel extends ConsumerWidget {
               onPressed: offset == 0 ? null : today.resetOffset,
               child: const Text('Back to today'),
             ),
+          ),
+          const SizedBox(height: 12),
+
+          // The Easel's light normally follows the clock.
+          Text('Easel light', style: LexiText.ui(p.ink, weight: FontWeight.w600)),
+          const SizedBox(height: 6),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              ChoiceChip(
+                label: const Text('Clock'),
+                selected: ref.read(skyProvider.notifier).pinned == null,
+                onSelected: (_) => ref.read(skyProvider.notifier).pin(null),
+              ),
+              for (final phase in DayPhase.values)
+                ChoiceChip(
+                  label: Text(phase.name),
+                  selected: ref.read(skyProvider.notifier).pinned == phase,
+                  onSelected: (_) => ref.read(skyProvider.notifier).pin(phase),
+                ),
+            ],
           ),
           const SizedBox(height: 12),
 

@@ -41,7 +41,7 @@ The backdrop follows the clock: dawn (sunrise to +2 h), noon, golden hour (last 
 At night: Pip sleeps (`perch_sleep`), fireflies drift over the meadow, and a warm lantern glow lights the canvas (radial gradient `#ffd9a0` → transparent, ~260 px, screen blend). The backdrop images already include the lantern glow and fireflies at their positions.
 
 ### Note on the backdrops
-They still show the prototype's sample week marks on the tray. Phase 1 should paint the real marks itself, over them; clean backdrops can be re-exported from the design prototype if the sample marks show through.
+The exported backdrops showed the prototype's sample week marks and letters on the tray. The shipped ones have them painted out by `tools/easel/clean_tray.py` (each masked pixel takes the median of its own tilted tray row, with the lantern's light divided out, then gets the grain back), and the app paints the real marks and the localized letters itself. The lantern on the canvas corner is lifted into `scene/lantern_*.webp` by `tools/easel/lift_lantern.py` so the week's painting can go under it. Both scripts run on the original exports (PNG): `python clean_tray.py backdrop.png out.png preview.png`.
 
 ---
 

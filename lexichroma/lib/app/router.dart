@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../features/atelier/presentation/atelier_screen.dart';
 import '../features/collection/presentation/chroma_screen.dart';
 import '../features/collection/presentation/word_detail_screen.dart';
+import '../features/easel/presentation/easel_tab_bar.dart';
+import '../features/easel/presentation/easel_home.dart';
 import '../core/day_key.dart';
 import '../features/painting/presentation/gallery_screen.dart';
 import '../features/painting/presentation/painting_screen.dart';
@@ -15,8 +16,6 @@ import '../features/settings/application/settings.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/words/domain/word_entry.dart';
 import '../features/words/presentation/today_screen.dart';
-import 'l10n.dart';
-import 'stroke_icons.dart';
 import 'theme.dart';
 
 /// Routes:
@@ -82,7 +81,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => _TabShell(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [GoRoute(path: '/atelier', builder: (context, state) => const AtelierScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/atelier', builder: (context, state) => const EaselHome())]),
           StatefulShellBranch(routes: [GoRoute(path: '/chroma', builder: (context, state) => const ChromaScreen())]),
           StatefulShellBranch(routes: [GoRoute(path: '/gallery', builder: (context, state) => const GalleryScreen())]),
         ],
@@ -91,6 +90,8 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 });
 
+/// The tabs. The Easel home paints its own tab bar into its scene; the other
+/// tabs get the same painted bar on a sheet of paper.
 class _TabShell extends StatelessWidget {
   const _TabShell({required this.shell});
   final StatefulNavigationShell shell;
@@ -98,33 +99,25 @@ class _TabShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = Palette.of(context);
-    final t = L10n.of(context);
+    void select(int i) => shell.goBranch(i, initialLocation: i == shell.currentIndex);
     return Scaffold(
       body: shell,
-      bottomNavigationBar: DecoratedBox(
-        decoration: BoxDecoration(border: Border(top: BorderSide(color: p.border))),
-        child: NavigationBar(
-          selectedIndex: shell.currentIndex,
-          onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
-          destinations: [
-            NavigationDestination(
-              icon: StrokeIcon(StrokeIcons.easel, color: p.muted),
-              selectedIcon: StrokeIcon(StrokeIcons.easel, color: p.ink),
-              label: t.atelier,
+      bottomNavigationBar: shell.currentIndex == 0
+          ? null
+          : ColoredBox(
+              color: p.paper,
+              child: SafeArea(
+                top: false,
+                minimum: const EdgeInsets.only(bottom: 18),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 4, 24, 0),
+                  child: SizedBox(
+                    height: EaselTabBar.height,
+                    child: EaselTabBar(index: shell.currentIndex, onSelect: select),
+                  ),
+                ),
+              ),
             ),
-            NavigationDestination(
-              icon: StrokeIcon(StrokeIcons.book, color: p.muted),
-              selectedIcon: StrokeIcon(StrokeIcons.book, color: p.ink),
-              label: t.chroma,
-            ),
-            NavigationDestination(
-              icon: StrokeIcon(StrokeIcons.frame, color: p.muted),
-              selectedIcon: StrokeIcon(StrokeIcons.frame, color: p.ink),
-              label: t.gallery,
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

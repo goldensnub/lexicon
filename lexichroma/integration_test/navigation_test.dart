@@ -25,8 +25,8 @@ Future<void> pumpUntil(WidgetTester tester, Finder finder, {Duration timeout = c
   }
 }
 
-/// Drives the real app on a simulator: onboarding → Atelier → today's word
-/// card → Today → tap a synonym that exists in the pools → the word page opens.
+/// Drives the real app on a simulator: onboarding → the Easel → Learn →
+/// Today → tap a synonym that exists in the pools → the word page opens.
 /// (Needs today's word to have at least one openable synonym.)
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -43,10 +43,10 @@ void main() {
     await pumpUntil(tester, find.text('Start'));
     await tester.tap(find.text('Start'));
 
-    // Atelier: the today's-word card is labelled "EN · NEW".
-    final wordCard = find.textContaining('· NEW');
-    await pumpUntil(tester, wordCard);
-    await tester.tap(wordCard.first);
+    // The Easel: "Learn" opens today's word.
+    final learn = find.bySemanticsLabel('Learn');
+    await pumpUntil(tester, learn);
+    await tester.tap(learn.first);
 
     final chip = find.byType(ActionChip);
     await pumpUntil(tester, chip);

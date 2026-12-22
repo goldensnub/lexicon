@@ -6,7 +6,7 @@ import 'package:lexichroma/app/app.dart';
 import 'package:lexichroma/app/providers.dart';
 import 'package:lexichroma/app/router.dart';
 import 'package:lexichroma/core/local_db.dart';
-import 'package:lexichroma/features/atelier/presentation/atelier_screen.dart';
+import 'package:lexichroma/features/easel/presentation/easel_home.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
@@ -26,10 +26,10 @@ void main() {
       overrides: [localDbProvider.overrideWithValue(db)],
       child: const LexichromaApp(),
     ));
-    await pumpUntil(tester, find.byType(AtelierScreen));
+    await pumpUntil(tester, find.byType(EaselHome));
     debugPrint('STEP atelier shown');
 
-    ProviderScope.containerOf(tester.element(find.byType(AtelierScreen))).read(routerProvider).go('/today');
+    ProviderScope.containerOf(tester.element(find.byType(EaselHome))).read(routerProvider).go('/today');
     debugPrint('STEP go(/today) called');
     await tester.pump(const Duration(milliseconds: 500));
     debugPrint('STEP pumped once');

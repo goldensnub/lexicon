@@ -81,6 +81,12 @@ class L10n {
       : '$n day${n == 1 ? '' : 's'} painted this week';
   String get thisWeek => _('This week', 'Cette semaine');
 
+  // Easel (the home scene)
+  String get learn => _('Learn', 'Apprendre');
+  String get listen => _('Listen', 'Écouter');
+  String get tapToOpen => _('tap to open', 'touche pour ouvrir');
+  String get todaysLetter => _('Today’s letter. Tap to open.', 'La lettre du jour. Touche pour l’ouvrir.');
+
   /// Monday-first single-letter day initials.
   List<String> get dayInitials =>
       fr ? const ['L', 'M', 'M', 'J', 'V', 'S', 'D'] : const ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
