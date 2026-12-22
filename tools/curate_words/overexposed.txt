@@ -1,0 +1,15 @@
+# "Fake niche" words: internet-famous rare words, or invented ones (Dictionary
+# of Obscure Sorrows). Never used as Lexichroma words. One per line or space
+# separated; add freely.
+
+# English
+petrichor sonder vellichor limerence serendipity ephemeral mellifluous ethereal
+solitude nefarious sonorous euphoria epiphany halcyon ineffable eloquence
+luminescence effervescent aurora nemophilist hiraeth komorebi wanderlust
+apocalypse defenestration sesquipedalian onomatopoeia supercalifragilistic
+pluviophile selcouth eunoia phosphenes chrysalism kenopsia opia anemoia
+lachesism liberosis vemödalen monachopsis ellipsism occhiolism exulansis
+susurrous sempiternal elysian ebullience
+
+# French
+sérendipité éphémère mélancolie quintessence

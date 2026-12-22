@@ -1,0 +1,30 @@
+{
+  "size": [
+    843,
+    566
+  ],
+  "strokes": {
+    "wash": 1263,
+    "detail": 822
+  },
+  "strokes_per_day": [
+    43,
+    46,
+    46,
+    314,
+    234,
+    318,
+    1084
+  ],
+  "visible_change_share_pct": [
+    14.4,
+    14.3,
+    14.3,
+    14.5,
+    14.3,
+    14.3,
+    13.8
+  ],
+  "rebuild_psnr_db": 57.9,
+  "evenness": 0.95
+}

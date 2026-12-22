@@ -1,0 +1,114 @@
+{
+  "paintings": [
+    {
+      "id": "aic-38666",
+      "source": "aic",
+      "sourceId": 38666,
+      "artist": "Winslow Homer",
+      "title": "The Water Fan",
+      "date": "1898/99",
+      "medium": "Watercolor, with blotting and touches of scraping, over graphite, on thick, rough twill-textured, ivory wove paper",
+      "credit": "Art Institute of Chicago · Gift of Dorothy A., John A., Jr., and Christopher Holabird in memory of William and Mary Holabird",
+      "width": 843,
+      "height": 587,
+      "paper": "#F6F1E7",
+      "dayShare": [
+        14.4,
+        14.2,
+        14.4,
+        14.4,
+        14.3,
+        14.2,
+        14.0
+      ]
+    },
+    {
+      "id": "aic-16779",
+      "source": "aic",
+      "sourceId": 16779,
+      "artist": "Winslow Homer",
+      "title": "Breaking Storm, Coast of Maine",
+      "date": "1894",
+      "medium": "Transparent watercolor, with touches of opaque watercolor, rewetting, blotting and traces of scraping, on thick, rough-textured, ivory wove paper",
+      "credit": "Art Institute of Chicago · Mr. and Mrs. Martin A. Ryerson Collection",
+      "width": 843,
+      "height": 592,
+      "paper": "#F6F1E7",
+      "dayShare": [
+        14.4,
+        14.3,
+        14.4,
+        14.3,
+        14.1,
+        14.4,
+        14.1
+      ]
+    },
+    {
+      "id": "aic-14792",
+      "source": "aic",
+      "sourceId": 14792,
+      "artist": "John Singer Sargent",
+      "title": "Olive Trees, Corfu",
+      "date": "1909",
+      "medium": "Watercolor and opaque watercolor with scraping and wax resist over graphite on ivory wove paper",
+      "credit": "Art Institute of Chicago · Olivia Shaler Swan Memorial Collection",
+      "width": 843,
+      "height": 599,
+      "paper": "#F6F1E7",
+      "dayShare": [
+        14.2,
+        14.7,
+        14.5,
+        14.1,
+        14.4,
+        14.3,
+        13.8
+      ]
+    },
+    {
+      "id": "aic-133456",
+      "source": "aic",
+      "sourceId": 133456,
+      "artist": "John Singer Sargent",
+      "title": "Tarragona Terrace and Garden",
+      "date": "c. 1908",
+      "medium": "Watercolor and opaque watercolor with printed paper fragments over traces of graphite on ivory wove paper",
+      "credit": "Art Institute of Chicago · Anonymous loan",
+      "width": 843,
+      "height": 566,
+      "paper": "#F6F1E7",
+      "dayShare": [
+        14.4,
+        14.3,
+        14.3,
+        14.5,
+        14.3,
+        14.3,
+        13.8
+      ]
+    },
+    {
+      "id": "aic-25838",
+      "source": "aic",
+      "sourceId": 25838,
+      "artist": "Paul Cezanne",
+      "title": "Pistachio Tree at Château Noir",
+      "date": "c. 1900",
+      "medium": "Watercolor with graphite on cream wove paper, laid down on tan wove paper",
+      "credit": "Art Institute of Chicago · Mr. and Mrs. Martin A. Ryerson Collection",
+      "width": 843,
+      "height": 1051,
+      "paper": "#FAFAF6",
+      "dayShare": [
+        14.5,
+        14.2,
+        14.2,
+        14.5,
+        14.4,
+        14.3,
+        13.8
+      ]
+    }
+  ]
+}

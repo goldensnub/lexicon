@@ -1,0 +1,5 @@
+.venv/
+downloads/
+out/
+__pycache__/
+samples/v2/*.gif
