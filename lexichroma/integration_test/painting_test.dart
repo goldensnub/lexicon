@@ -61,6 +61,30 @@ void main() {
     for (var i = 0; i < hold; i++) {
       await tester.pump(const Duration(seconds: 1));
     }
+
+    // Gallery: this week on the easel…
+    await tester.pageBack();
+    await pumpUntil(tester, find.text('Gallery'));
+    await tester.tap(find.text('Gallery'));
+    await pumpUntil(tester, find.text('ON THE EASEL'));
+    debugPrint('STEP gallery current');
+    for (var i = 0; i < hold; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+
+    // …and a week later it hangs on the wall at 6/7, next to a fresh easel.
+    today.shiftDays(1);
+    await pumpUntil(tester, find.text('6/7'));
+    expect(find.text('0 OF 7 LAYERS'), findsOneWidget);
+    debugPrint('STEP gallery next week');
+    for (var i = 0; i < hold; i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    await tester.scrollUntilVisible(find.text('6/7'), 200, scrollable: find.byType(Scrollable).last);
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.text('6/7'));
+    await pumpUntil(tester, find.text('Replay the week'));
+    expect(find.text('6 OF 7 LAYERS'), findsOneWidget);
     today.resetOffset();
   }, timeout: const Timeout(Duration(minutes: 3)));
 }

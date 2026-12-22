@@ -3,16 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/l10n.dart';
 import '../../../app/theme.dart';
-import '../../atelier/application/hub_stats.dart';
+import '../../../core/day_key.dart';
 import '../../atelier/presentation/weekly_bar.dart';
-import '../application/painting_providers.dart';
+import '../application/gallery.dart';
+import 'gallery_screen.dart' show weekRange;
 import 'painting_canvas.dart';
 import 'painting_card.dart';
 
-/// The weekly painting up close: credit, the week's layers, and a replay of
-/// every painted day brushing in.
+/// A week's painting up close (this week unless [week] names another Monday):
+/// credit, the week's layers, and a replay of every painted day brushing in.
 class PaintingScreen extends ConsumerStatefulWidget {
-  const PaintingScreen({super.key});
+  const PaintingScreen({super.key, this.week});
+  final DayKey? week;
 
   @override
   ConsumerState<PaintingScreen> createState() => _PaintingScreenState();
@@ -25,16 +27,22 @@ class _PaintingScreenState extends ConsumerState<PaintingScreen> {
   Widget build(BuildContext context) {
     final p = Palette.of(context);
     final t = L10n.of(context);
-    final painting = ref.watch(weeklyPaintingProvider).value;
-    final stats = ref.watch(hubStatsProvider).value;
+    final weeks = ref.watch(galleryProvider).value;
+    final entry = weeks?.where((w) => widget.week == null ? w.isCurrent : w.weekStart == widget.week).firstOrNull;
+    final painting = entry?.painting;
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.weeklyPainting, style: LexiText.ui(p.ink, size: 16, weight: FontWeight.w600))),
-      body: painting == null || stats == null
+      appBar: AppBar(
+        title: Text(
+          entry == null || entry.isCurrent ? t.weeklyPainting : weekRange(context, entry.weekStart),
+          style: LexiText.ui(p.ink, size: 16, weight: FontWeight.w600),
+        ),
+      ),
+      body: entry == null || painting == null
           ? const SizedBox.shrink()
           : () {
-              final painted = paintedLayers(stats.week);
-              final missed = stats.week.any((d) => !d.painted && !d.isToday && !d.isFuture);
+              final painted = entry.painted;
+              final missed = entry.days.any((d) => !d.painted && !d.isToday && !d.isFuture);
               return ListView(
                 padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
                 children: [
@@ -49,7 +57,7 @@ class _PaintingScreenState extends ConsumerState<PaintingScreen> {
                   const SizedBox(height: 16),
                   PaintingCaption(painting: painting, painted: painted.length, large: true),
                   const SizedBox(height: 20),
-                  WeeklyBar(week: stats.week),
+                  WeeklyBar(week: entry.days),
                   const SizedBox(height: 16),
                   if (painted.isEmpty)
                     Text(t.paintingBlank, style: LexiText.definition(p.inkSoft, size: 17))

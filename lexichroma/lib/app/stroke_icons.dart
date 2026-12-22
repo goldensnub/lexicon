@@ -5,7 +5,8 @@ enum StrokeIcons {
   feather,
   book,
   gear,
-  easel;
+  easel,
+  frame;
 
   Path path() => switch (this) {
         StrokeIcons.easel => Path()
@@ -16,6 +17,14 @@ enum StrokeIcons {
           ..lineTo(19, 21)
           ..moveTo(12, 13)
           ..lineTo(12, 21),
+        StrokeIcons.frame => Path()
+          ..addRRect(RRect.fromLTRBR(3, 4, 21, 20, const Radius.circular(1)))
+          ..addRect(const Rect.fromLTRB(6.5, 7.5, 17.5, 16.5))
+          ..moveTo(6.5, 14.5)
+          ..lineTo(10, 11)
+          ..lineTo(12.5, 13.5)
+          ..lineTo(14.5, 11.5)
+          ..lineTo(17.5, 14.5),
         StrokeIcons.feather => Path()
           ..moveTo(20, 4)
           ..cubicTo(13, 4, 7, 8, 6, 16)

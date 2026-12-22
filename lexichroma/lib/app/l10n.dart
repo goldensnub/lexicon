@@ -126,6 +126,18 @@ class L10n {
           'Un jour manqué laisse sa couche vierge : la peinture reste plus claire à cet endroit.');
   String get replayWeek => _('Replay the week', 'Rejouer la semaine');
   String get fromTheCollection => _('Public domain', 'Domaine public');
+  String get gallery => _('Gallery', 'Galerie');
+  String get onTheEasel => _('On the easel', 'Sur le chevalet');
+  String get finishedWeeks => _('Past weeks', 'Semaines passées');
+  String get galleryEmpty => _('Each finished week hangs here, painted as far as you took it.',
+      'Chaque semaine terminée est accrochée ici, peinte aussi loin que tu l’as menée.');
+  String galleryStats(int begun, int complete) => fr
+      ? '$begun peinture${begun > 1 ? 's' : ''} commencée${begun > 1 ? 's' : ''} · $complete achevée${complete > 1 ? 's' : ''}'
+      : '$begun painting${begun == 1 ? '' : 's'} begun · $complete complete';
+  String get nextLayerToday => _('Today’s layer is waiting: save or know a word.',
+      'La couche du jour t’attend : ajoute ou reconnais un mot.');
+  String get nextLayerTomorrow => _('Today’s layer is down. Next one tomorrow.',
+      'La couche du jour est posée. La suivante demain.');
   String dayLayer(int i) => fr ? 'Couche ${i + 1}' : 'Layer ${i + 1}';
 
   // Notification (title / body use the word itself)

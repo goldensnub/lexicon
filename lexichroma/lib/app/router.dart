@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../features/atelier/presentation/atelier_screen.dart';
 import '../features/collection/presentation/chroma_screen.dart';
 import '../features/collection/presentation/word_detail_screen.dart';
+import '../core/day_key.dart';
+import '../features/painting/presentation/gallery_screen.dart';
 import '../features/painting/presentation/painting_screen.dart';
 import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/application/settings.dart';
@@ -18,7 +20,8 @@ import 'theme.dart';
 /// Routes:
 ///   /loading               blank paper while settings load
 ///   /onboarding            first launch
-///   /atelier, /chroma      the two tabs (state kept per tab)
+///   /atelier, /chroma, /gallery  the tabs (state kept per tab)
+///   /painting[?week=YYYY-MM-DD]  a week's painting (default: this week)
 ///   /today                 today's words, pushed from the Atelier
 ///   /settings              pushed from the Atelier or Today
 ///   /word/:lang/:word      a word from the collection or a synonym
@@ -47,7 +50,13 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/onboarding', builder: (context, state) => const OnboardingScreen()),
       GoRoute(path: '/today', builder: (context, state) => const TodayScreen()),
       GoRoute(path: '/settings', builder: (context, state) => const SettingsScreen()),
-      GoRoute(path: '/painting', builder: (context, state) => const PaintingScreen()),
+      GoRoute(
+        path: '/painting',
+        builder: (context, state) {
+          final week = state.uri.queryParameters['week'];
+          return PaintingScreen(week: week == null ? null : DayKey.parse(week));
+        },
+      ),
       GoRoute(
         path: '/word/:lang/:word',
         builder: (context, state) => WordDetailScreen(
@@ -60,6 +69,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(routes: [GoRoute(path: '/atelier', builder: (context, state) => const AtelierScreen())]),
           StatefulShellBranch(routes: [GoRoute(path: '/chroma', builder: (context, state) => const ChromaScreen())]),
+          StatefulShellBranch(routes: [GoRoute(path: '/gallery', builder: (context, state) => const GalleryScreen())]),
         ],
       ),
     ],
@@ -91,6 +101,11 @@ class _TabShell extends StatelessWidget {
               icon: StrokeIcon(StrokeIcons.book, color: p.muted),
               selectedIcon: StrokeIcon(StrokeIcons.book, color: p.ink),
               label: t.chroma,
+            ),
+            NavigationDestination(
+              icon: StrokeIcon(StrokeIcons.frame, color: p.muted),
+              selectedIcon: StrokeIcon(StrokeIcons.frame, color: p.ink),
+              label: t.gallery,
             ),
           ],
         ),

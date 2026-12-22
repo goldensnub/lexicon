@@ -32,7 +32,8 @@ Future<ui.Image> _decode(String asset) async {
   return (await codec.getNextFrame()).image;
 }
 
-final paintingImagesProvider = FutureProvider.family<PaintingImages, WeeklyPainting>((ref, painting) async {
+/// Full-size layers (~28 MB decoded per painting), released when nothing shows them.
+final paintingImagesProvider = FutureProvider.autoDispose.family<PaintingImages, WeeklyPainting>((ref, painting) async {
   final all = await Future.wait([
     for (var d = 0; d < 7; d++) _decode(painting.layerAsset(d)),
     for (var d = 0; d < 7; d++) _decode(painting.timeAsset(d)),
